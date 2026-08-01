@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emmanuel &amp; Amara | 18 October 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ivory: #FFFDF5;
+      --gold: #C9A846;
+      --gold-dark: #9A7A2E;
+      --champagne: #F5E6C8;
+      --brown: #2D2410;
+      --gray: #6B6B6B;
+      --light-gray: #F9F6EF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--ivory);
+      color: var(--brown);
+      font-weight: 300;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255, 253, 245, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--champagne);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-brand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: var(--gold-dark);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--brown);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--brown);
+      transition: all 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0; right: 0;
+        background: var(--ivory);
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 1px solid var(--champagne);
+        padding: 8px 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 24px; display: block; }
+      .nav-toggle { display: flex; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.65) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      padding: 0 24px;
+    }
+
+    .hero-pre {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 16px;
+    }
+
+    .hero-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(56px, 10vw, 96px);
+      color: white;
+      line-height: 1.1;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.4);
+      margin-bottom: 24px;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .hero-divider-line {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-divider-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .hero-date {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(16px, 3vw, 22px);
+      letter-spacing: 3px;
+      color: var(--champagne);
+      margin-bottom: 8px;
+    }
+
+    .hero-location {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.75);
+      text-transform: uppercase;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.4);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      background: var(--brown);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-unit {
+      text-align: center;
+    }
+
+    .countdown-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 8vw, 64px);
+      color: white;
+      line-height: 1;
+      display: block;
+      min-width: 70px;
+    }
+
+    .countdown-unit-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 8px;
+      display: block;
+    }
+
+    .countdown-separator {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      color: var(--gold);
+      line-height: 1;
+      align-self: flex-start;
+      padding-top: 4px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-pre {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 42px);
+      color: var(--brown);
+      line-height: 1.2;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold-dark);
+    }
+
+    .section-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .section-rule-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-rule-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* ── EVENTS TEASER ── */
+    .events-section {
+      padding: 80px 24px;
+      background: var(--ivory);
+    }
+
+    .events-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--champagne);
+    }
+
+    @media (max-width: 768px) {
+      .events-grid { grid-template-columns: 1fr; }
+    }
+
+    .event-card {
+      background: var(--ivory);
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .event-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .event-type {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .event-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--brown);
+      margin-bottom: 16px;
+    }
+
+    .event-detail {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    /* ── GALLERY TEASER ── */
+    .gallery-section {
+      padding: 80px 24px;
+      background: var(--light-gray);
+    }
+
+    .gallery-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 200px 200px;
+      }
+      .gallery-item:first-child { grid-column: 1 / -1; }
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .gallery-cta {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    /* ── RSVP CTA ── */
+    .rsvp-section {
+      padding: 100px 24px;
+      background: url('https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover no-repeat;
+      position: relative;
+      text-align: center;
+    }
+
+    .rsvp-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(45, 36, 16, 0.82);
+    }
+
+    .rsvp-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .rsvp-content .section-pre { color: var(--gold); }
+
+    .rsvp-content .section-title { color: white; }
+
+    .rsvp-content p {
+      color: rgba(255,255,255,0.75);
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 20px 0 36px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--brown);
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 40px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 36px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--brown);
+    }
+
+    .btn-outline-white {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.6);
+      color: white;
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 36px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ── HASHTAG STRIP ── */
+    .hashtag-strip {
+      background: var(--champagne);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .hashtag-strip p {
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
+      color: var(--gold-dark);
+    }
+
+    .hashtag-strip span {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .footer-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 42px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .footer-date {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 32px;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .footer-nav a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-copy a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-brand">Emmanuel &amp; Amara</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="our-story.html">Our Story</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding-party.html">Wedding Party</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="rsvp.html">RSVP</a></li>
+    <li><a href="gift-registry.html">Gift Registry</a></li>
+    <li><a href="travel.html">Travel</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-pre">We Are Getting Married</p>
+    <h1 class="hero-names">Emmanuel &amp; Amara</h1>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-diamond"></div>
+      <div class="hero-divider-line"></div>
+    </div>
+    <p class="hero-date">18 · October · 2026</p>
+    <p class="hero-location">Lagos, Nigeria</p>
+  </div>
+  <a href="#countdown" class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </a>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section" id="countdown">
+  <p class="countdown-label">Counting Down to Our Big Day</p>
+  <div class="countdown-grid">
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-days">00</span>
+      <span class="countdown-unit-label">Days</span>
+    </div>
+    <div class="countdown-separator">:</div>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-hours">00</span>
+      <span class="countdown-unit-label">Hours</span>
+    </div>
+    <div class="countdown-separator">:</div>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-mins">00</span>
+      <span class="countdown-unit-label">Minutes</span>
+    </div>
+    <div class="countdown-separator">:</div>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-secs">00</span>
+      <span class="countdown-unit-label">Seconds</span>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS TEASER -->
+<section class="events-section">
+  <div class="section-header">
+    <p class="section-pre">Join Us</p>
+    <h2 class="section-title">The <em>Celebrations</em></h2>
+    <div class="section-rule">
+      <div class="section-rule-line"></div>
+      <div class="section-rule-diamond"></div>
+      <div class="section-rule-line"></div>
+    </div>
+  </div>
+  <div class="events-grid">
+    <div class="event-card">
+      <div class="event-icon">🪢</div>
+      <p class="event-type">Day One</p>
+      <h3 class="event-name">Traditional Ceremony</h3>
+      <p class="event-detail">
+        Friday, 16 October 2026<br>
+        10:00am — 4:00pm<br><br>
+        Eze Palace Event Centre<br>
+        Victoria Island, Lagos<br><br>
+        <strong>Aso-Ebi:</strong> Deep Burgundy &amp; Gold
+      </p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">⛪</div>
+      <p class="event-type">Day Two</p>
+      <h3 class="event-name">White Wedding</h3>
+      <p class="event-detail">
+        Saturday, 17 October 2026<br>
+        11:00am — 1:00pm<br><br>
+        Chapel of Grace<br>
+        Ikoyi, Lagos<br><br>
+        <strong>Dress Code:</strong> Formal — Black &amp; White
+      </p>
+    </div>
+    <div class="event-card">
+      <div class="event-icon">🥂</div>
+      <p class="event-type">Day Two</p>
+      <h3 class="event-name">Wedding Reception</h3>
+      <p class="event-detail">
+        Saturday, 17 October 2026<br>
+        3:00pm — Late<br><br>
+        The Grand Pavillion<br>
+        Eko Hotels, Lagos<br><br>
+        <strong>Dress Code:</strong> Black Tie
+      </p>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:40px;">
+    <a href="events.html" class="btn-outline">Full Event Details</a>
+  </div>
+</section>
+
+<!-- GALLERY TEASER -->
+<section class="gallery-section">
+  <div class="section-header">
+    <p class="section-pre">Moments</p>
+    <h2 class="section-title">Our <em>Gallery</em></h2>
+    <div class="section-rule">
+      <div class="section-rule-line"></div>
+      <div class="section-rule-diamond"></div>
+      <div class="section-rule-line"></div>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Emmanuel and Amara" loading="lazy" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=600" alt="The couple" loading="lazy" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.pexels.com/photos/3014853/pexels-photo-3014853.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bridal portrait" loading="lazy" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.pexels.com/photos/265722/pexels-photo-265722.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Couple on veil" loading="lazy" />
+    </div>
+    <div class="gallery-item" style="grid-column: span 2;">
+      <img src="https://images.pexels.com/photos/1128783/pexels-photo-1128783.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Wedding reception" loading="lazy" />
+    </div>
+  </div>
+  <div class="gallery-cta">
+    <a href="gallery.html" class="btn-outline">View Full Gallery</a>
+  </div>
+</section>
+
+<!-- RSVP CTA -->
+<section class="rsvp-section">
+  <div class="rsvp-overlay"></div>
+  <div class="rsvp-content">
+    <p class="section-pre">You Are Invited</p>
+    <h2 class="section-title">Will You Join <em>Our Celebration?</em></h2>
+    <p>Please let us know if you can make it by <strong style="color:white;">1 September 2026</strong>. We would love to celebrate this special day with you.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="rsvp.html" class="btn-gold">RSVP Now</a>
+      <a href="travel.html" class="btn-outline-white">Travel Info</a>
+    </div>
+  </div>
+</section>
+
+<!-- HASHTAG -->
+<div class="hashtag-strip">
+  <p>#EmmyAndAmara2026</p>
+  <span>Share your photos with our wedding hashtag</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-names">Emmanuel &amp; Amara</p>
+  <p class="footer-date">18 · October · 2026 · Lagos, Nigeria</p>
+  <nav class="footer-nav">
+    <a href="our-story.html">Our Story</a>
+    <a href="events.html">Events</a>
+    <a href="wedding-party.html">Wedding Party</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="rsvp.html">RSVP</a>
+    <a href="gift-registry.html">Gift Registry</a>
+    <a href="travel.html">Travel</a>
+  </nav>
+  <p class="footer-copy">Website by <a href="#">Ebuka's Websites</a> &mdash; Jonabby &amp; Co. Enterprises</p>
+</footer>
+
+<script>
+  // Countdown Timer
+  const weddingDate = new Date('2026-10-17T11:00:00');
+  function updateCountdown() {
+    const now = new Date();
+    const diff = weddingDate - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>

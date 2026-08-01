@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Emmanuel &amp; Amara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ivory: #FFFDF5; --gold: #C9A846; --gold-dark: #9A7A2E;
+      --champagne: #F5E6C8; --brown: #2D2410; --gray: #6B6B6B; --light-gray: #F9F6EF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--ivory); color: var(--brown); font-weight: 300; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,253,245,0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--champagne);
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .nav-brand { font-family: 'Great Vibes', cursive; font-size: 28px; color: var(--gold-dark); text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: var(--brown); transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--brown); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--ivory); flex-direction: column; gap: 0; border-bottom: 1px solid var(--champagne); padding: 8px 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 24px; display: block; }
+      .nav-toggle { display: flex; }
+    }
+
+    .page-hero {
+      padding-top: 64px; height: 340px;
+      background: url('https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1400') center 60%/cover no-repeat;
+      position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    .page-hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.52); }
+    .page-hero-content { position: relative; z-index: 2; color: white; }
+    .page-hero-pre { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .page-hero-title { font-family: 'Great Vibes', cursive; font-size: clamp(48px, 8vw, 72px); }
+
+    .section-pre { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 38px); color: var(--brown); }
+    .section-title em { font-style: italic; color: var(--gold-dark); }
+    .section-rule { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
+    .section-rule-line { width: 40px; height: 1px; background: var(--gold); }
+    .section-rule-diamond { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+
+    /* GALLERY */
+    .gallery-section { padding: 80px 24px; }
+    .gallery-header { text-align: center; margin-bottom: 56px; }
+
+    .gallery-masonry {
+      max-width: 1100px;
+      margin: 0 auto;
+      columns: 3;
+      column-gap: 8px;
+    }
+    @media (max-width: 768px) { .gallery-masonry { columns: 2; } }
+    @media (max-width: 480px) { .gallery-masonry { columns: 1; } }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 8px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(45,36,16,0);
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item:hover .gallery-item-overlay { background: rgba(45,36,16,0.35); }
+    .gallery-item-overlay span {
+      font-size: 24px;
+      color: white;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s;
+    }
+    .gallery-item:hover .gallery-item-overlay span { opacity: 1; transform: scale(1); }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 88vh; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 16px; right: 24px;
+      color: white; font-size: 32px; cursor: pointer;
+      background: none; border: none; line-height: 1;
+      opacity: 0.8; transition: opacity 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+    .lightbox-prev, .lightbox-next {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      font-size: 28px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,0.2); }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+
+    /* HASHTAG */
+    .hashtag-section {
+      background: var(--brown);
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .hashtag-section p { font-family: 'Great Vibes', cursive; font-size: 42px; color: var(--gold); margin-bottom: 12px; }
+    .hashtag-section span { font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 1px; }
+
+    footer { background: var(--brown); border-top: 1px solid rgba(255,255,255,0.05); padding: 48px 24px; text-align: center; }
+    .footer-names { font-family: 'Great Vibes', cursive; font-size: 42px; color: var(--gold); margin-bottom: 12px; }
+    .footer-date { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 32px; }
+    .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; margin-bottom: 32px; }
+    .footer-nav a { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.5); transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+    .footer-copy a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">Emmanuel &amp; Amara</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="our-story.html">Our Story</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding-party.html">Wedding Party</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="rsvp.html">RSVP</a></li>
+    <li><a href="gift-registry.html">Gift Registry</a></li>
+    <li><a href="travel.html">Travel</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-pre">Captured in Love</p>
+    <h1 class="page-hero-title">Our Gallery</h1>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="gallery-header">
+    <p class="section-pre">Pre-Wedding Shoot</p>
+    <h2 class="section-title">Every <em>Moment</em></h2>
+    <div class="section-rule"><div class="section-rule-line"></div><div class="section-rule-diamond"></div><div class="section-rule-line"></div></div>
+  </div>
+  <div class="gallery-masonry" id="gallery">
+    <div class="gallery-item" data-index="0">
+      <img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Emmanuel and Amara at sunset" loading="lazy" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item" data-index="1">
+      <img src="https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Under the veil" loading="lazy" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item" data-index="2">
+      <img src="https://images.pexels.com/photos/3014853/pexels-photo-3014853.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bridal portrait" loading="lazy" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item" data-index="3">
+      <img src="https://images.pexels.com/photos/265722/pexels-photo-265722.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Couple on veil" loading="lazy" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item" data-index="4">
+      <img src="https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Reception table" loading="lazy" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item" data-index="5">
+      <img src="https://images.pexels.com/photos/1128783/pexels-photo-1128783.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gold reception setting" loading="lazy" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item" data-index="6">
+      <img src="https://images.pexels.com/photos/1456613/pexels-photo-1456613.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Traditional ceremony rings" loading="lazy" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item" data-index="7">
+      <img src="https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Wedding flowers" loading="lazy" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+    <div class="gallery-item" data-index="8">
+      <img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Golden hour" loading="lazy" />
+      <div class="gallery-item-overlay"><span>+</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HASHTAG CTA -->
+<div class="hashtag-section">
+  <p>#EmmyAndAmara2026</p>
+  <span>Use our hashtag on social media so we can find and cherish your photos too</span>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <button class="lightbox-prev" onclick="changePhoto(-1)">&#8592;</button>
+  <img id="lightbox-img" src="" alt="" />
+  <button class="lightbox-next" onclick="changePhoto(1)">&#8594;</button>
+</div>
+
+<footer>
+  <p class="footer-names">Emmanuel &amp; Amara</p>
+  <p class="footer-date">18 · October · 2026 · Lagos, Nigeria</p>
+  <nav class="footer-nav">
+    <a href="our-story.html">Our Story</a>
+    <a href="events.html">Events</a>
+    <a href="wedding-party.html">Wedding Party</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="rsvp.html">RSVP</a>
+    <a href="gift-registry.html">Gift Registry</a>
+    <a href="travel.html">Travel</a>
+  </nav>
+  <p class="footer-copy">Website by <a href="#">Ebuka's Websites</a> &mdash; Jonabby &amp; Co. Enterprises</p>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.gallery-item');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  let currentIndex = 0;
+
+  items.forEach(item => {
+    item.addEventListener('click', function() {
+      currentIndex = parseInt(this.dataset.index);
+      lightboxImg.src = this.querySelector('img').src.replace('w=600', 'w=1200');
+      lightboxImg.alt = this.querySelector('img').alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function changePhoto(dir) {
+    currentIndex = (currentIndex + dir + items.length) % items.length;
+    const img = items[currentIndex].querySelector('img');
+    lightboxImg.src = img.src.replace('w=600', 'w=1200');
+    lightboxImg.alt = img.alt;
+  }
+
+  lightbox.addEventListener('click', function(e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') changePhoto(-1);
+    if (e.key === 'ArrowRight') changePhoto(1);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story | Emmanuel &amp; Amara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ivory: #FFFDF5;
+      --gold: #C9A846;
+      --gold-dark: #9A7A2E;
+      --champagne: #F5E6C8;
+      --brown: #2D2410;
+      --gray: #6B6B6B;
+      --light-gray: #F9F6EF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--ivory); color: var(--brown); font-weight: 300; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,253,245,0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--champagne);
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .nav-brand { font-family: 'Great Vibes', cursive; font-size: 28px; color: var(--gold-dark); text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: var(--brown); transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--brown); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--ivory); flex-direction: column; gap: 0; border-bottom: 1px solid var(--champagne); padding: 8px 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 24px; display: block; }
+      .nav-toggle { display: flex; }
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding-top: 64px;
+      height: 340px;
+      background: url('https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=1400') center 30%/cover no-repeat;
+      position: relative;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    .page-hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.52); }
+    .page-hero-content { position: relative; z-index: 2; color: white; }
+    .page-hero-pre { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .page-hero-title { font-family: 'Great Vibes', cursive; font-size: clamp(48px, 8vw, 72px); }
+
+    /* INTRO */
+    .intro-section { padding: 80px 24px; max-width: 720px; margin: 0 auto; text-align: center; }
+    .intro-section p { font-size: 17px; line-height: 1.9; color: var(--gray); }
+    .intro-section .intro-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--brown);
+      margin: 32px 0;
+      padding: 24px 40px;
+      border-left: 3px solid var(--gold);
+      text-align: left;
+    }
+
+    /* TIMELINE */
+    .timeline-section { padding: 0 24px 100px; }
+    .timeline-inner { max-width: 800px; margin: 0 auto; }
+    .timeline-header { text-align: center; margin-bottom: 64px; }
+    .section-pre { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 38px); color: var(--brown); }
+    .section-title em { font-style: italic; color: var(--gold-dark); }
+    .section-rule { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
+    .section-rule-line { width: 40px; height: 1px; background: var(--gold); }
+    .section-rule-diamond { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+
+    .timeline { position: relative; padding: 0 0 40px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--champagne);
+      transform: translateX(-50%);
+    }
+    @media (max-width: 640px) {
+      .timeline::before { left: 20px; }
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 64px;
+      position: relative;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-item.left { flex-direction: row; }
+    .timeline-item.right { flex-direction: row-reverse; }
+
+    @media (max-width: 640px) {
+      .timeline-item.left, .timeline-item.right { flex-direction: row; padding-left: 48px; }
+    }
+
+    .timeline-content {
+      flex: 1;
+      background: white;
+      border: 1px solid var(--champagne);
+      padding: 32px;
+    }
+    .timeline-item.right .timeline-content { text-align: right; }
+    @media (max-width: 640px) {
+      .timeline-item.right .timeline-content { text-align: left; }
+    }
+
+    .timeline-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .timeline-event-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+    .timeline-event-title em { font-style: italic; color: var(--gold-dark); }
+    .timeline-content p { font-size: 14px; color: var(--gray); line-height: 1.8; }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 32px;
+      transform: translateX(-50%);
+      width: 14px; height: 14px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 3px solid var(--ivory);
+      box-shadow: 0 0 0 1px var(--gold);
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .timeline-dot { left: 20px; }
+    }
+
+    .timeline-spacer { flex: 1; }
+
+    /* COUPLE SECTION */
+    .couple-section { padding: 80px 24px; background: var(--light-gray); }
+    .couple-inner { max-width: 900px; margin: 0 auto; }
+    .couple-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; }
+    @media (max-width: 640px) { .couple-grid { grid-template-columns: 1fr; } }
+
+    .couple-card { text-align: center; }
+    .couple-photo {
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 24px;
+      display: block;
+      border: 4px solid var(--champagne);
+      outline: 1px solid var(--gold);
+      outline-offset: 6px;
+    }
+    .couple-role { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .couple-name { font-family: 'Great Vibes', cursive; font-size: 36px; color: var(--brown); margin-bottom: 16px; }
+    .couple-card p { font-size: 14px; color: var(--gray); line-height: 1.8; }
+
+    /* FOOTER */
+    footer { background: var(--brown); padding: 48px 24px; text-align: center; }
+    .footer-names { font-family: 'Great Vibes', cursive; font-size: 42px; color: var(--gold); margin-bottom: 12px; }
+    .footer-date { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 32px; }
+    .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; margin-bottom: 32px; }
+    .footer-nav a { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.5); transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+    .footer-copy a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">Emmanuel &amp; Amara</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="our-story.html" class="active">Our Story</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding-party.html">Wedding Party</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="rsvp.html">RSVP</a></li>
+    <li><a href="gift-registry.html">Gift Registry</a></li>
+    <li><a href="travel.html">Travel</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-pre">How It All Began</p>
+    <h1 class="page-hero-title">Our Story</h1>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro-section">
+  <p>Every love story is beautiful, but ours is our favourite. What began as a chance encounter at a Lagos tech conference grew into a friendship, then a love we never saw coming — and now, a lifetime we cannot wait to begin together.</p>
+  <blockquote class="intro-quote">
+    "I knew from the moment I met her that she was something different. Not because of what she said, but because of how she made me feel — like every ordinary moment suddenly mattered."
+    <br><br>— Emmanuel
+  </blockquote>
+  <p>On 18 October 2026, surrounded by family and friends, we will stand before God and promise each other forever. This website is our way of bringing you along on every step of the journey.</p>
+</section>
+
+<!-- COUPLE -->
+<section class="couple-section">
+  <div class="couple-inner">
+    <div style="text-align:center; margin-bottom: 0;">
+      <p class="section-pre">The Two of Us</p>
+      <h2 class="section-title">Meet the <em>Couple</em></h2>
+      <div class="section-rule"><div class="section-rule-line"></div><div class="section-rule-diamond"></div><div class="section-rule-line"></div></div>
+    </div>
+    <div class="couple-grid">
+      <div class="couple-card">
+        <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Emmanuel Obi" class="couple-photo" />
+        <p class="couple-role">The Groom</p>
+        <h3 class="couple-name">Emmanuel Obi</h3>
+        <p>Emmanuel is a software engineer from Onitsha, Anambra State. He is the first son of Chief and Mrs. Anthony Obi. Warm, witty, and fiercely loyal, Emeka fell in love with Amara long before he had the courage to say it.</p>
+      </div>
+      <div class="couple-card">
+        <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Amara Eze" class="couple-photo" />
+        <p class="couple-role">The Bride</p>
+        <h3 class="couple-name">Amara Eze</h3>
+        <p>Amara is a marketing strategist from Enugu State. She is the beloved daughter of Elder and Mrs. Chukwudi Eze. Creative, kind, and endlessly optimistic — she is the light that changed Emmanuel's world forever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="timeline-inner">
+    <div class="timeline-header">
+      <p class="section-pre">Our Journey</p>
+      <h2 class="section-title">The Road to <em>Forever</em></h2>
+      <div class="section-rule"><div class="section-rule-line"></div><div class="section-rule-diamond"></div><div class="section-rule-line"></div></div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <p class="timeline-year">March 2022</p>
+          <h3 class="timeline-event-title">The <em>First Meeting</em></h3>
+          <p>Emmanuel and Amara met at a technology summit at Eko Convention Centre, Lagos. He asked to borrow her pen. She told him a man his age should come prepared. They laughed, exchanged numbers, and argued about jollof rice on the car ride home.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <p class="timeline-year">July 2022</p>
+          <h3 class="timeline-event-title">Just <em>Friends</em></h3>
+          <p>For four months they talked every day — early mornings, late nights, through board meetings and traffic jams on the Third Mainland Bridge. Neither admitted what the other already knew. They were the best of friends.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <p class="timeline-year">December 2022</p>
+          <h3 class="timeline-event-title">Something <em>More</em></h3>
+          <p>At a Christmas gathering in Enugu, Emmanuel met Amara's family for the first time — not as a boyfriend, but as a friend. Her mother pulled him aside and said, "You look at her like she hung the moon." He did not deny it.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <p class="timeline-year">February 2023</p>
+          <h3 class="timeline-event-title">He <em>Asked</em></h3>
+          <p>On Valentine's Day, Emmanuel showed up at Amara's office with roses she had mentioned once in passing. He said six words: "I don't want to be just friends." She said yes before he finished the sentence.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <p class="timeline-year">April 2025</p>
+          <h3 class="timeline-event-title">The <em>Proposal</em></h3>
+          <p>On a quiet evening at Bar Beach, Lagos, Emmanuel got down on one knee as the sun dipped into the Atlantic. He had been carrying the ring for three months, waiting for the perfect moment. Amara said yes through happy tears, and the strangers around them cheered.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <p class="timeline-year">October 2026</p>
+          <h3 class="timeline-event-title">The <em>Wedding</em></h3>
+          <p>And now, after four years of laughter, growth, and love that grows deeper every day, Emmanuel and Amara will stand before God, family, and friends to make it official. The best chapter is just beginning.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-names">Emmanuel &amp; Amara</p>
+  <p class="footer-date">18 · October · 2026 · Lagos, Nigeria</p>
+  <nav class="footer-nav">
+    <a href="our-story.html">Our Story</a>
+    <a href="events.html">Events</a>
+    <a href="wedding-party.html">Wedding Party</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="rsvp.html">RSVP</a>
+    <a href="gift-registry.html">Gift Registry</a>
+    <a href="travel.html">Travel</a>
+  </nav>
+  <p class="footer-copy">Website by <a href="#">Ebuka's Websites</a> &mdash; Jonabby &amp; Co. Enterprises</p>
+</footer>
+
+<script>
+  document.querySelector('.nav-toggle').addEventListener('click', function() {
+    document.querySelector('.nav-links').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>
