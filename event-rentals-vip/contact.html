@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Book | Ayo Events &amp; Rentals</title>
+  <meta name="description" content="Tell us about your event and send your enquiry straight to WhatsApp. Lekki showroom, 0813 456 7890." />
+  <meta property="og:title" content="Contact &amp; Book | Ayo Events &amp; Rentals" />
+  <meta property="og:description" content="Tell us about your event and send your enquiry straight to WhatsApp. Lekki showroom, 0813 456 7890." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+  <meta name="theme-color" content="#1a0b2e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff2e88'/%3E%3Ctext x='32' y='45' font-family='Arial Black,sans-serif' font-size='36' font-weight='900' text-anchor='middle' fill='%23fff6e9'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Ayo Events and Rentals home">
+      <span class="brand-mark"><span>A</span></span>
+      <span class="brand-text">Ayo Events<small>&amp; Rentals &middot; Lagos</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="">Home</a></li>
+      <li><a href="events.html" class="">Our Events</a></li>
+      <li><a href="packages.html" class="">Packages</a></li>
+      <li><a href="about.html" class="">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="rentals.html" class="nav-cta ">Rent Items <span class="count" style="display:none">0</span></a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="blob" style="width:380px;height:380px;background:radial-gradient(circle,rgba(255,107,61,.4),transparent 70%);top:-100px;right:12%"></div>
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / Contact</p>
+    <h1 class="h-xl">Tell us about<br>the <span class="hl">party.</span></h1>
+    <p class="lead">Fill this in and it opens WhatsApp with all your details ready to send. We reply within one hour, 8am to 9pm daily.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap contact-grid">
+    <form class="form-card" id="enquiry">
+      <h2>Event enquiry</h2>
+      <p>The more you tell us, the better our first suggestion will be.</p>
+      <div class="fgrid">
+        <div class="f"><label for="f-name">Your name</label><input id="f-name" required autocomplete="name"></div>
+        <div class="f"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" type="tel" required autocomplete="tel" placeholder="080..."></div>
+        <div class="f"><label for="f-type">Event type</label>
+          <select id="f-type">
+            <option>Wedding (white)</option><option>Traditional wedding / Introduction</option><option>Birthday</option><option>Owambe / Party</option><option>Corporate / Launch</option><option>Naming ceremony</option><option>Remembrance reception</option><option>Other</option>
+          </select>
+        </div>
+        <div class="f"><label for="f-date">Event date</label><input id="f-date" type="date"></div>
+        <div class="f"><label for="f-guests">Number of guests</label><input id="f-guests" type="number" min="1" placeholder="e.g. 250"></div>
+        <div class="f"><label for="f-venue">Venue or area</label><input id="f-venue" placeholder="e.g. Eko Hotel, or Ikeja"></div>
+        <div class="f"><label for="f-package">Package</label>
+          <select id="f-package"><option>Not sure yet</option><option>Silver (from &#8358;650k)</option><option>Gold (from &#8358;1.5m)</option><option>Diamond (from &#8358;3.8m)</option><option>Rentals only</option></select>
+        </div>
+        <div class="f"><label for="f-budget">Budget range</label>
+          <select id="f-budget"><option>Under &#8358;500k</option><option>&#8358;500k &ndash; &#8358;1.5m</option><option>&#8358;1.5m &ndash; &#8358;4m</option><option>&#8358;4m and above</option><option>I'd rather discuss</option></select>
+        </div>
+        <div class="f full"><label>What do you need?</label>
+          <div class="pills">
+            <input type="checkbox" id="s1" name="svc" value="Full planning"><label for="s1">Full planning</label>
+            <input type="checkbox" id="s2" name="svc" value="Decor"><label for="s2">Decor</label>
+            <input type="checkbox" id="s3" name="svc" value="Rentals"><label for="s3">Rentals</label>
+            <input type="checkbox" id="s4" name="svc" value="Day-of coordination"><label for="s4">Day-of coordination</label>
+            <input type="checkbox" id="s5" name="svc" value="Generator and sound"><label for="s5">Generator &amp; sound</label>
+            <input type="checkbox" id="s6" name="svc" value="Vendor sourcing"><label for="s6">Vendor sourcing</label>
+          </div>
+        </div>
+        <div class="f full"><label for="f-note">Anything else?</label><textarea id="f-note" placeholder="Colours, theme, must-haves, things you've seen and loved..."></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM20.5 3.5A11.9 11.9 0 002.1 17.9L.4 24l6.3-1.7A11.9 11.9 0 0024 12c0-3.2-1.2-6.2-3.5-8.5z"/></svg>Send enquiry on WhatsApp</button>
+    </form>
+
+    <div class="side-stack">
+      <div class="info-card a">
+        <h3>Talk to us</h3>
+        <div class="info-line"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb31a" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg><div><a href="tel:+2348134567890" style="color:#fff">0813 456 7890</a><br><span style="font-size:13px;color:rgba(255,255,255,.55)">Calls &amp; WhatsApp, 8am &ndash; 9pm</span></div></div>
+        <div class="info-line"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb31a" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><a href="mailto:hello@ayoevents.ng" style="color:#fff">hello@ayoevents.ng</a></div>
+        <div class="info-line"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb31a" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>14 Admiralty Way, Lekki Phase 1, Lagos<br><span style="font-size:13px;color:rgba(255,255,255,.55)">Showroom &amp; warehouse</span></span></div>
+      </div>
+      <div class="info-card b">
+        <h3>Showroom hours</h3>
+        <div class="hours">
+          <span>Monday &ndash; Friday</span><b>9am &ndash; 5pm</b>
+          <span>Saturday</span><b>By appointment</b>
+          <span>Sunday</span><b>Closed (we're at your party)</b>
+        </div>
+      </div>
+      <div class="info-card c">
+        <h3>Booking in a hurry?</h3>
+        <p style="font-size:15px;margin-bottom:16px">If you only need rentals, the online catalogue is faster. Add your items and send the list in two minutes.</p>
+        <a href="rentals.html" class="btn btn-hot" style="width:100%">Open rental catalogue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <span class="kicker">Good to know</span>
+    <h2 class="h-lg">Questions we get every week.</h2>
+    <div class="faq-list">
+      <details><summary>How early should I book a planner?</summary><p>For weddings and big milestone parties, 3 to 6 months is ideal. We have pulled off great events in 2 weeks, but early booking gives you the best venues and vendors. December weekends often book out by September.</p></details>
+      <details><summary>Do you work outside Lagos?</summary><p>Yes. We have done events in 11 states, including Abuja, Enugu, Ibadan and Port Harcourt. Travel, crew lodging and transport are quoted separately.</p></details>
+      <details><summary>Can I pay in instalments?</summary><p>Yes. A deposit locks your date (40&ndash;50% depending on package), and the balance can be spread out, as long as it is cleared one week before the event.</p></details>
+      <details><summary>What if it rains?</summary><p>Every outdoor event we plan includes a rain plan, such as side drapes, extra canopies or a covered backup area. We check the forecast every day of event week.</p></details>
+      <details><summary>Can I use my own caterer or DJ?</summary><p>Of course. We are happy to coordinate with vendors you already trust. We'll add them to the planning group and include them in the run of show.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-big" aria-hidden="true">Ayo <span>Events</span></div>
+    <div class="footer-grid">
+      <div>
+        <h5>Ayo Events &amp; Rentals</h5>
+        <p style="font-size:14px;max-width:320px">Event planning, decor and party rentals across Lagos. We plan it, style it and bring the chairs.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zm0 4.9a4.9 4.9 0 100 9.8 4.9 4.9 0 000-9.8zm0 8.1a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.1-9.4a1.1 1.1 0 100 2.3 1.1 1.1 0 000-2.3z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0115.5 3h-3.1v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 105 5.7V9.1a7.4 7.4 0 004.3 1.4V7.4a4.3 4.3 0 01-3.3-1.6z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.2-1.2 1.4-1.2H17V2.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v1.7H7.7v3.2h2.7V22H14v-10.3h2.7l.4-3.2H14z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="events.html">Our Events</a></li>
+          <li><a href="rentals.html">Rental Catalogue</a></li>
+          <li><a href="packages.html">Decor Packages</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>We plan</h5>
+        <ul>
+          <li>Weddings &amp; Introductions</li>
+          <li>Birthdays &amp; Owambe</li>
+          <li>Corporate &amp; Launches</li>
+          <li>Naming &amp; Remembrance</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Reach us</h5>
+        <ul>
+          <li><a href="https://wa.me/2348134567890" target="_blank" rel="noopener">WhatsApp: 0813 456 7890</a></li>
+          <li><a href="tel:+2348134567890">Call: 0813 456 7890</a></li>
+          <li><a href="mailto:hello@ayoevents.ng">hello@ayoevents.ng</a></li>
+          <li>14 Admiralty Way, Lekki Phase 1, Lagos</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span id="year">2026</span> Ayo Events &amp; Rentals. All rights reserved.</span>
+      <span>Demo website by <a href="https://jonabby.com.ng" target="_blank" rel="noopener">Jonabby &amp; Co. Enterprises</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2348134567890?text=Hello%20Ayo%20Events%2C%20I%20have%20an%20event%20coming%20up." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM20.5 3.5A11.9 11.9 0 002.1 17.9L.4 24l6.3-1.7A11.9 11.9 0 0024 12c0-3.2-1.2-6.2-3.5-8.5z"/></svg></a>
+
+<script src="app.js"></script>
+</body>
+</html>
