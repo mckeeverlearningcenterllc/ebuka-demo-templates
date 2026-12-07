@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Event Rentals Lagos | The Ivory Room</title>
+  <meta name="description" content="Chiavari chairs, tables, linens, marquees, lighting and decor for hire in Lagos. Build your list and send it on WhatsApp." />
+  <meta property="og:title" content="Luxury Event Rentals Lagos | The Ivory Room" />
+  <meta property="og:description" content="Chiavari chairs, tables, linens, marquees, lighting and decor for hire in Lagos. Build your list and send it on WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.pexels.com/photos/2306281/pexels-photo-2306281.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+  <meta name="theme-color" content="#faf7f1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232b221b'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23c8a96a'%3EIR%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="The Ivory Room home"><b>The Ivory <i>Room</i></b><small>Events &middot; Decor &middot; Rentals</small></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="">Home</a></li>
+      <li><a href="portfolio.html" class="">Portfolio</a></li>
+      <li><a href="services.html" class="">Services</a></li>
+      <li><a href="contact.html" class="">Enquire</a></li>
+      <li><a href="rentals.html" class="nav-cta active">Rental Collection <span class="count" style="display:none">0</span></a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Rental Collection</p>
+    <h1 class="h-xl">The rental <em>collection.</em></h1>
+    <div class="rule c"></div>
+    <p class="lead">Select your pieces, choose your date and send your list to us on WhatsApp. Every item is cleaned, inspected and set up by our own crew.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap rent-layout">
+    <div>
+      <div class="rent-top">
+        <div class="filters" role="group" aria-label="Filter by category">
+          <button class="chip on" data-cat="All" aria-pressed="true">All</button>
+          <button class="chip" data-cat="Seating" aria-pressed="false">Seating</button>
+          <button class="chip" data-cat="Tables" aria-pressed="false">Tables</button>
+          <button class="chip" data-cat="Shelter" aria-pressed="false">Shelter</button>
+          <button class="chip" data-cat="Power &amp; Sound" aria-pressed="false">Power &amp; Sound</button>
+          <button class="chip" data-cat="Decor" aria-pressed="false">Decor</button>
+          <button class="chip" data-cat="Catering" aria-pressed="false">Catering</button>
+        </div>
+        <input type="search" id="search" class="search" placeholder="Search the collection" aria-label="Search rental items">
+      </div>
+      <div class="items" id="items"></div>
+      <p id="no-results" style="display:none;padding:40px 0;color:var(--muted)">No pieces match that search. Message us, as our warehouse holds more than we show here.</p>
+    </div>
+
+    <aside class="quote" id="quote" aria-label="Your rental list">
+      <h3>Your list <span id="q-count">0 items</span></h3>
+      <button type="button" class="q-clear quote-close" data-quote-toggle style="display:none;position:absolute;top:26px;right:24px;text-decoration:none;font-size:26px;margin:0" aria-label="Close list">&times;</button>
+      <div class="quote-list" id="quote-list"></div>
+      <div class="q-2">
+        <div class="q-field"><label for="q-date">Event date</label><input type="date" id="q-date"></div>
+        <div class="q-field"><label for="q-days">Days</label><input type="number" id="q-days" min="1" max="14" value="1"></div>
+      </div>
+      <div class="q-field"><label for="q-area">Venue area</label>
+        <select id="q-area"><option>Ikoyi / Victoria Island</option><option>Lekki / Ajah</option><option>Lagos Mainland</option><option>Ikeja / Magodo</option><option>Ibeju-Lekki / Epe</option><option>Outside Lagos</option></select>
+      </div>
+      <div class="q-field"><label for="q-name">Your name (optional)</label><input type="text" id="q-name" autocomplete="name"></div>
+      <div class="q-total"><span>Estimate</span><span id="q-total">&#8358;0</span></div>
+      <p class="q-note">Rental only. Delivery, setup and refundable caution fee are confirmed on WhatsApp.</p>
+      <button type="button" class="btn btn-wa" id="q-send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM20.5 3.5A11.9 11.9 0 002.1 17.9L.4 24l6.3-1.7A11.9 11.9 0 0024 12c0-3.2-1.2-6.2-3.5-8.5z"/></svg>Send list on WhatsApp</button>
+      <button type="button" class="q-clear" id="q-clear">Clear list</button>
+    </aside>
+  </div>
+  <button type="button" class="btn btn-dark quote-fab" data-quote-toggle>Your list (<span class="fab-count">0</span>)</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Rental terms</span><h2 class="h-lg">Before you <em>book.</em></h2></div>
+    <div class="faq-list">
+      <details><summary>How far ahead should I reserve?</summary><p>Two to three days is usually enough for furniture and linens. Marquees, staging and December weekends should be reserved four to six weeks ahead.</p></details>
+      <details><summary>Is delivery and setup included?</summary><p>Delivery, setup and collection are quoted by venue area. Ikoyi and Victoria Island are the most affordable as our studio is on Bourdillon Road.</p></details>
+      <details><summary>Is there a caution fee?</summary><p>A refundable caution fee of 10% of the rental value is held and returned within 48 hours after collection, once items are checked.</p></details>
+      <details><summary>Can I see the pieces first?</summary><p>Yes. Our Ikoyi studio is open by appointment on weekdays, so you can see chairs, linens and tableware in person.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top"><b>The Ivory <i>Room</i></b><p>Celebrations, quietly perfected &middot; Ikoyi, Lagos</p></div>
+    <div class="footer-grid">
+      <div><h5>Visit</h5><ul><li>7 Bourdillon Road</li><li>Ikoyi, Lagos</li><li>By appointment</li></ul></div>
+      <div><h5>Explore</h5><ul><li><a href="portfolio.html">Portfolio</a></li><li><a href="services.html">Services</a></li><li><a href="rentals.html">Rental Collection</a></li><li><a href="contact.html">Enquire</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="https://wa.me/2348145678901" target="_blank" rel="noopener">WhatsApp 0814 567 8901</a></li><li><a href="tel:+2348145678901">Call 0814 567 8901</a></li><li><a href="mailto:hello@theivoryroom.ng">hello@theivoryroom.ng</a></li></ul></div>
+      <div><h5>Follow</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">Pinterest</a></li><li><a href="#">TikTok</a></li></ul></div>
+    </div>
+    <div class="footer-base"><span>&copy; <span id="year">2026</span> The Ivory Room. All rights reserved.</span><span>Demo website by <a href="https://jonabby.com.ng" target="_blank" rel="noopener">Jonabby &amp; Co. Enterprises</a></span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2348145678901?text=Hello%20The%20Ivory%20Room%2C%20I%20would%20like%20to%20enquire%20about%20an%20event." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM20.5 3.5A11.9 11.9 0 002.1 17.9L.4 24l6.3-1.7A11.9 11.9 0 0024 12c0-3.2-1.2-6.2-3.5-8.5z"/></svg></a>
+
+<script src="app.js"></script>
+</body>
+</html>
