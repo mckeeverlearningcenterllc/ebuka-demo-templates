@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demo Index | Website Demos by Jonabby &amp; Co. Enterprises</title>
-  <meta name="description" content="Browse 20 working website demos for Nigerian businesses: restaurants, salons, real estate, events, schools, clinics, online stores and more. Starter, Premium and VIP packages by Jonabby &amp; Co. Enterprises." />
+  <meta name="description" content="Browse 22 working website demos for Nigerian businesses: restaurants, salons, real estate, events, schools, clinics, online stores and more. Starter, Premium and VIP packages by Jonabby &amp; Co. Enterprises." />
   <link rel="canonical" href="https://demos.jonabby.com.ng/" />
   <link rel="icon" href="https://jonabby.com.ng/jonabby-icon.jpg" />
   <meta property="og:title" content="Demo Index | Jonabby &amp; Co. Enterprises" />
-  <meta property="og:description" content="20 working website demos for Nigerian businesses. Find one like yours, then let's build it with your brand." />
+  <meta property="og:description" content="22 working website demos for Nigerian businesses. Find one like yours, then let's build it with your brand." />
   <meta property="og:url" content="https://demos.jonabby.com.ng/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://jonabby.com.ng/jonabby-logo.jpg" />
@@ -179,7 +179,7 @@
         <div class="mast-grid">
           <p class="lede">Every site below is a working demo you can click through on your phone, the same way your customers would. Find one close to your business, and we will build it with your name, your photos and your prices.</p>
           <div class="count" aria-label="Summary">
-            <div><b id="c-total">20</b><small>Demos</small></div>
+            <div><b id="c-total">22</b><small>Demos</small></div>
             <div><b id="c-ind">6</b><small>Industries</small></div>
             <div><b>3</b><small>Packages</small></div>
           </div>
@@ -252,7 +252,7 @@
     };
     var TIERS = { starter: "Starter", premium: "Premium", vip: "VIP", special: "Special pricing" };
 
-    // Newest first. img = Pexels photo id.
+    // Roughly newest first. img = Pexels photo id, or src = full image URL (no size params).
     var DEMOS = [
       { slug: "study-abroad-premium", title: "Study abroad & visa agency", biz: "Northstar Pathways, Ikeja GRA", tier: "premium", cat: "services", img: 7972737,
         desc: "A \"Find my route\" quiz suggests destinations from the student's goal, budget and priorities, then sends the result to WhatsApp. Destination comparisons, clear fees and a document checklist." },
@@ -266,6 +266,11 @@
         desc: "Eight pages: love story, traditional and white wedding events, wedding party, gallery, RSVP, gift registry and a travel guide for guests." },
       { slug: "zenithng", title: "Business consulting firm", biz: "ZenithNG, Lagos", tier: "special", cat: "services", img: 3184465,
         desc: "Dark-and-gold consulting site covering strategy, finance and CAC registration, with video, a photo strip and WhatsApp contact." },
+      { slug: "aso-dominion", title: "Private members club & residences", biz: "Aso Dominion, Lagos", tier: "vip", cat: "food",
+        src: "https://images.unsplash.com/photo-1568115286680-d203e08a8be6?auto=format&fit=crop&q=70",
+        desc: "Eight pages: membership by application, residences, dining, wellness, curated experiences with a filter, private events and a contact form." },
+      { slug: "lawfirm-vip", title: "Law firm & legal chambers", biz: "Adeyemi & Partners, Victoria Island", tier: "vip", cat: "services", img: 2381069,
+        desc: "Practice areas, partner and associate profiles, client testimonials and a consultation form with a confidentiality note and WhatsApp contact." },
       { slug: "salon", title: "Beauty salon", biz: "Glam Touch Beauty Salon", tier: "starter", cat: "beauty", img: 3993449,
         desc: "Hair, nails and makeup. Mobile-first, with a service menu, gallery and WhatsApp booking." },
       { slug: "adire-couture", title: "Fashion house & tailoring", biz: "Adire Couture", tier: "premium", cat: "beauty", img: 31826913,
@@ -296,7 +301,9 @@
         desc: "Programmes, impact stories, a donate section with bank details, volunteer sign-up and partners." }
     ];
 
-    function photo(id, w, h) {
+    function photo(d, w, h) {
+      if (d.src) return d.src + (d.src.indexOf("?") > -1 ? "&" : "?") + "w=" + w + "&h=" + h;
+      var id = d.img;
       return "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&w=" + w + "&h=" + h + "&fit=crop";
     }
     function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -332,7 +339,7 @@
       a.appendChild(m);
       var th = el("div", "thumb");
       var img = el("img");
-      img.src = photo(d.img, 800, 450);
+      img.src = photo(d, 800, 450);
       img.alt = d.title + " demo";
       img.loading = "lazy";
       img.width = 800; img.height = 450;
@@ -370,7 +377,7 @@
         pv.img.src = next.src;
         pv.img.style.opacity = 1;
       };
-      next.src = photo(d.img, 900, 675);
+      next.src = photo(d, 900, 675);
       pv.num.textContent = d.n;
       pv.title.textContent = d.title;
       pv.biz.textContent = d.biz + "  |  " + TIERS[d.tier] + " package";
