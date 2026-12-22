@@ -266,7 +266,7 @@
         desc: "Eight pages: love story, traditional and white wedding events, wedding party, gallery, RSVP, gift registry and a travel guide for guests." },
       { slug: "zenithng", title: "Business consulting firm", biz: "ZenithNG, Lagos", tier: "special", cat: "services", img: 3184465,
         desc: "Dark-and-gold consulting site covering strategy, finance and CAC registration, with video, a photo strip and WhatsApp contact." },
-      { slug: "aso-dominion", title: "Private members club & residences", biz: "Aso Dominion, Lagos", tier: "vip", cat: "food",
+      { slug: "aso-dominion", title: "Private members club & residences", biz: "Aso Dominion, Lagos", tier: "special", cat: "food",
         src: "https://images.unsplash.com/photo-1568115286680-d203e08a8be6?auto=format&fit=crop&q=70",
         desc: "Eight pages: membership by application, residences, dining, wellness, curated experiences with a filter, private events and a contact form." },
       { slug: "lawfirm-vip", title: "Law firm & legal chambers", biz: "Adeyemi & Partners, Victoria Island", tier: "vip", cat: "services", img: 2381069,
@@ -347,7 +347,7 @@
       a.appendChild(th);
       a.appendChild(el("p", "desc", d.desc));
       a.appendChild(el("span", "open", "Open demo"));
-      a.setAttribute("aria-label", d.n + ". " + d.title + ", " + d.biz + ", " + TIERS[d.tier] + " package. Opens in a new tab.");
+      a.setAttribute("aria-label", d.n + ". " + d.title + ", " + d.biz + ", " + (d.tier === "special" ? "special pricing" : TIERS[d.tier] + " package") + ". Opens in a new tab.");
       a.addEventListener("mouseenter", function () { show(d, li); });
       a.addEventListener("focus", function () { show(d, li); });
       li.appendChild(a);
@@ -380,7 +380,7 @@
       next.src = photo(d, 900, 675);
       pv.num.textContent = d.n;
       pv.title.textContent = d.title;
-      pv.biz.textContent = d.biz + "  |  " + TIERS[d.tier] + " package";
+      pv.biz.textContent = d.biz + "  |  " + (d.tier === "special" ? "Special pricing, contact us" : TIERS[d.tier] + " package");
       pv.desc.textContent = d.desc;
       pv.link.href = d.url;
     }
