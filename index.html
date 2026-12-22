@@ -3,17 +3,425 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ebuka's Websites — Demo Templates</title>
-  <meta http-equiv="refresh" content="0; url=https://ebukas-websites.netlify.app" />
+  <title>Demo Index | Website Demos by Jonabby &amp; Co. Enterprises</title>
+  <meta name="description" content="Browse 20 working website demos for Nigerian businesses: restaurants, salons, real estate, events, schools, clinics, online stores and more. Starter, Premium and VIP packages by Jonabby &amp; Co. Enterprises." />
+  <link rel="canonical" href="https://demos.jonabby.com.ng/" />
+  <link rel="icon" href="https://jonabby.com.ng/jonabby-icon.jpg" />
+  <meta property="og:title" content="Demo Index | Jonabby &amp; Co. Enterprises" />
+  <meta property="og:description" content="20 working website demos for Nigerian businesses. Find one like yours, then let's build it with your brand." />
+  <meta property="og:url" content="https://demos.jonabby.com.ng/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://jonabby.com.ng/jonabby-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: sans-serif; background: #f9fafb; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
-    .box { text-align: center; padding: 40px; }
-    a { color: #15803d; font-weight: 600; }
+    :root {
+      --navy: #0f1f45;
+      --navy-2: #1b2d5c;
+      --gold: #c39a3a;
+      --gold-soft: #ead9ae;
+      --paper: #f7f3ea;
+      --ink: #1a1d29;
+      --muted: #5d6273;
+      --line: #dcd4c2;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Manrope", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top bar */
+    .top { border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #fff; }
+    .brand span { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--navy); }
+    .top nav { display: flex; gap: 18px; font-size: .9rem; font-weight: 600; }
+    .top nav a { text-decoration: none; color: var(--navy); }
+    .top nav a:hover { color: var(--gold); }
+    .top nav .hide-sm { display: none; }
+
+    /* Masthead */
+    .mast { padding: 48px 0 28px; }
+    .kicker { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .mast h1 { font-family: var(--serif); font-weight: 600; color: var(--navy); font-size: clamp(2.6rem, 9vw, 6.2rem); line-height: .95; letter-spacing: -.02em; margin: 14px 0 22px; }
+    .mast h1 em { font-style: italic; color: var(--gold); font-weight: 400; }
+    .mast-grid { display: grid; gap: 22px; }
+    .mast p.lede { font-size: 1.08rem; color: var(--muted); max-width: 560px; }
+    .count { display: flex; gap: 28px; flex-wrap: wrap; }
+    .count div { border-left: 2px solid var(--gold); padding-left: 12px; }
+    .count b { display: block; font-family: var(--serif); font-size: 2rem; color: var(--navy); line-height: 1; }
+    .count small { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* Filters */
+    .filters { position: sticky; top: 0; z-index: 20; background: rgba(247, 243, 234, .94); backdrop-filter: blur(8px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .filters .wrap { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; padding-bottom: 12px; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips .label { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700; align-self: center; flex: none; min-width: 64px; }
+    .chip { flex: none; font: 600 .85rem var(--sans); border: 1px solid var(--line); background: #fff; color: var(--navy); padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+    .chip:hover { border-color: var(--navy); }
+    .chip[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Index */
+    .index { display: grid; gap: 40px; padding-top: 28px; padding-bottom: 64px; }
+    .rows { list-style: none; }
+    .row { border-bottom: 1px solid var(--line); }
+    .row[hidden] { display: none; }
+    .row a.hit { display: grid; grid-template-columns: 44px 1fr; gap: 6px 14px; padding: 20px 0; text-decoration: none; outline: none; }
+    .num { font-family: var(--serif); color: var(--gold); font-size: 1.05rem; padding-top: 3px; }
+    .title { font-family: var(--serif); font-size: 1.45rem; line-height: 1.15; color: var(--navy); font-weight: 600; }
+    .biz { font-size: .88rem; color: var(--muted); margin-top: 2px; }
+    .meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+    .tier { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; }
+    .tier.starter { background: #e6eefc; color: #1d4ea8; }
+    .tier.premium { background: #e3f1e8; color: #1c6b3c; }
+    .tier.vip { background: var(--navy); color: var(--gold-soft); }
+    .tier.special { background: #f6ead0; color: #7a5a12; }
+    .cat { font-size: .8rem; color: var(--muted); }
+    .thumb { grid-column: 1 / -1; margin-top: 12px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--line); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .desc { grid-column: 1 / -1; font-size: .93rem; color: var(--muted); margin-top: 10px; }
+    .open { grid-column: 1 / -1; font-weight: 700; font-size: .9rem; color: var(--navy); margin-top: 8px; display: inline-flex; gap: 6px; align-items: center; }
+    .open::after { content: ""; width: 18px; height: 1.5px; background: var(--gold); transition: width .2s; }
+    .row a.hit:hover .open::after, .row a.hit:focus-visible .open::after { width: 30px; }
+    .row a.hit:focus-visible .title { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+    .empty { padding: 40px 0; color: var(--muted); }
+
+    /* Preview panel (desktop only) */
+    .preview { display: none; }
+
+    /* Closing band */
+    .band { background: var(--navy); color: #fff; padding: 56px 0; }
+    .band h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.05; max-width: 640px; }
+    .band h2 em { color: var(--gold); font-weight: 400; }
+    .band p { color: #c8cfe0; margin: 14px 0 26px; max-width: 560px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: .95rem; padding: 13px 22px; border-radius: 6px; border: 1.5px solid var(--gold); }
+    .btn.solid { background: var(--gold); color: var(--navy); }
+    .btn.solid:hover { background: #d4ab4b; }
+    .btn.ghost { color: #fff; }
+    .btn.ghost:hover { background: rgba(255,255,255,.08); }
+    .tiers { display: grid; gap: 1px; background: rgba(255,255,255,.14); margin-top: 44px; border: 1px solid rgba(255,255,255,.14); }
+    .tiers div { background: var(--navy); padding: 18px 20px; }
+    .tiers b { font-family: var(--serif); color: var(--gold); font-size: 1.15rem; font-weight: 600; }
+    .tiers p { margin: 6px 0 0; font-size: .9rem; }
+
+    footer { padding: 26px 0 90px; font-size: .78rem; color: var(--muted); }
+    footer p + p { margin-top: 8px; }
+
+    .wa { position: fixed; right: 16px; bottom: 16px; z-index: 30; background: #1f8f4e; color: #fff; text-decoration: none; font-weight: 700; font-size: .9rem; padding: 12px 18px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+    .wa:hover { background: #18773f; }
+
+    @media (min-width: 640px) {
+      .top nav .hide-sm { display: inline; }
+      .tiers { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1000px) {
+      .mast { padding: 72px 0 36px; }
+      .mast-grid { grid-template-columns: 1.3fr 1fr; align-items: end; }
+      .count { justify-content: flex-end; }
+      .filters .wrap { gap: 8px; }
+      .chips { flex-wrap: wrap; overflow: visible; }
+      .index { grid-template-columns: 1.05fr 1fr; gap: 56px; }
+      .row a.hit { grid-template-columns: 56px 1fr auto; align-items: baseline; padding: 18px 12px 18px 0; transition: padding .2s, background .2s; }
+      .row a.hit .meta { grid-column: 3; grid-row: 1; margin: 0; justify-content: flex-end; }
+      .row .thumb, .row .desc, .row .open { display: none; }
+      .row.active a.hit { padding-left: 14px; background: #fff; }
+      .row.active .title { color: var(--navy-2); }
+      .num { font-size: 1.15rem; }
+      .title { font-size: 1.6rem; }
+
+      .preview { display: block; position: sticky; top: 92px; align-self: start; }
+      .pv-img { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: var(--line); position: relative; }
+      .pv-img img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; }
+      .pv-img .pv-num { position: absolute; left: 18px; bottom: 10px; font-family: var(--serif); font-size: 5rem; line-height: 1; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+      .pv-body { padding: 22px 2px 0; }
+      .pv-body h2 { font-family: var(--serif); font-weight: 600; color: var(--navy); font-size: 2rem; line-height: 1.1; }
+      .pv-body .biz { font-size: .95rem; margin-top: 4px; }
+      .pv-body p.d { color: var(--muted); margin: 14px 0 20px; }
+      .pv-body .btn { border-color: var(--navy); background: var(--navy); color: #fff; }
+      .pv-body .btn:hover { background: var(--navy-2); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <p>Redirecting to <a href="https://ebukas-websites.netlify.app">Ebuka's Websites</a>...</p>
-  </div>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="https://jonabby.com.ng/">
+        <img src="https://jonabby.com.ng/jonabby-icon.jpg" alt="" />
+        <span>Jonabby &amp; Co.</span>
+      </a>
+      <nav aria-label="Main">
+        <a class="hide-sm" href="https://jonabby.com.ng/#pricing">Pricing</a>
+        <a class="hide-sm" href="https://jonabby.com.ng/blog.html">Blog</a>
+        <a href="https://jonabby.com.ng/">Main site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="mast">
+      <div class="wrap">
+        <p class="kicker">Website demos for Nigerian businesses</p>
+        <h1>The Demo <em>Index</em></h1>
+        <div class="mast-grid">
+          <p class="lede">Every site below is a working demo you can click through on your phone, the same way your customers would. Find one close to your business, and we will build it with your name, your photos and your prices.</p>
+          <div class="count" aria-label="Summary">
+            <div><b id="c-total">20</b><small>Demos</small></div>
+            <div><b id="c-ind">6</b><small>Industries</small></div>
+            <div><b>3</b><small>Packages</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="filters">
+      <div class="wrap">
+        <div class="chips" role="group" aria-label="Filter by industry" id="f-cat">
+          <span class="label">Industry</span>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by package" id="f-tier">
+          <span class="label">Package</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="wrap index" aria-label="Demo list">
+      <div>
+        <ol class="rows" id="rows"></ol>
+        <p class="empty" id="empty" hidden>No demos match that combination yet. Try another package, or <a href="https://demos.jonabby.com.ng/intake.html">tell us what you need</a>.</p>
+        <noscript><p class="empty">Please turn on JavaScript to see the demo list, or browse them on <a href="https://jonabby.com.ng/#portfolio">jonabby.com.ng</a>.</p></noscript>
+      </div>
+      <aside class="preview" aria-hidden="true" id="preview">
+        <div class="pv-img"><img id="pv-img" alt="" /><span class="pv-num" id="pv-num"></span></div>
+        <div class="pv-body">
+          <h2 id="pv-title"></h2>
+          <p class="biz" id="pv-biz"></p>
+          <p class="d" id="pv-desc"></p>
+          <a class="btn" id="pv-link" tabindex="-1" target="_blank" rel="noopener noreferrer">Open this demo</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Seen one that fits? <em>Let's make it yours.</em></h2>
+        <p>Tell us about your business in two minutes, or send a WhatsApp message with the demo number you liked.</p>
+        <div class="btns">
+          <a class="btn solid" href="https://demos.jonabby.com.ng/intake.html">Start your website</a>
+          <a class="btn ghost" href="https://jonabby.com.ng/#pricing">See package prices</a>
+        </div>
+        <div class="tiers">
+          <div><b>Starter</b><p>A clean, mobile-first site that gets you found and gets customers messaging you on WhatsApp.</p></div>
+          <div><b>Premium</b><p>Richer design and extra tools like filters, calculators, quizzes and quote lists.</p></div>
+          <div><b>VIP</b><p>Our most distinctive editorial designs, with custom features built around how you sell.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>All demo sites are fictional examples made to show the style and quality of our work. Business names, addresses, phone numbers and content are invented, and any resemblance to real businesses or people is coincidental.</p>
+      <p>&copy; <span id="yr">2026</span> Jonabby &amp; Co. Enterprises. <a href="https://jonabby.com.ng/">jonabby.com.ng</a></p>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/2349079746882?text=Hi%20Ebuka%2C%20I%20saw%20your%20website%20demos%20and%20I%27d%20like%20one%20for%20my%20business." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+
+  <script>
+    var CATS = {
+      food: "Food & Stays",
+      beauty: "Beauty & Fashion",
+      property: "Property",
+      events: "Events & Weddings",
+      retail: "Retail & Auto",
+      services: "Services & Education"
+    };
+    var TIERS = { starter: "Starter", premium: "Premium", vip: "VIP", special: "Special pricing" };
+
+    // Newest first. img = Pexels photo id.
+    var DEMOS = [
+      { slug: "study-abroad-premium", title: "Study abroad & visa agency", biz: "Northstar Pathways, Ikeja GRA", tier: "premium", cat: "services", img: 7972737,
+        desc: "A \"Find my route\" quiz suggests destinations from the student's goal, budget and priorities, then sends the result to WhatsApp. Destination comparisons, clear fees and a document checklist." },
+      { slug: "car-dealer-premium", title: "Car dealership", biz: "Gearhouse Autos, Lekki", tier: "premium", cat: "retail", img: 3874337,
+        desc: "Filterable inventory by make, body type, Tokunbo or Nigerian used, and budget. A full page for each car with an \"Ask about this car\" WhatsApp button, plus a financing calculator and trade-in form." },
+      { slug: "event-rentals-vip", title: "Event planner & party rentals", biz: "Ayo Events & Rentals, Lekki", tier: "vip", cat: "events", img: 169190,
+        desc: "A priced rental catalogue: customers tick chairs, canopies and generators, then send their list straight to WhatsApp. Decor packages, event portfolio and an enquiry form." },
+      { slug: "event-rentals-premium", title: "Luxury event planner", biz: "The Ivory Room, Ikoyi", tier: "premium", cat: "events", img: 2306281,
+        desc: "Ivory and champagne gold, with a portfolio, service collections and a rental collection where clients build a list and send it on WhatsApp." },
+      { slug: "wedding-vip", title: "Wedding website", biz: "Emmanuel & Amara", tier: "vip", cat: "events", img: 1024993,
+        desc: "Eight pages: love story, traditional and white wedding events, wedding party, gallery, RSVP, gift registry and a travel guide for guests." },
+      { slug: "zenithng", title: "Business consulting firm", biz: "ZenithNG, Lagos", tier: "special", cat: "services", img: 3184465,
+        desc: "Dark-and-gold consulting site covering strategy, finance and CAC registration, with video, a photo strip and WhatsApp contact." },
+      { slug: "salon", title: "Beauty salon", biz: "Glam Touch Beauty Salon", tier: "starter", cat: "beauty", img: 3993449,
+        desc: "Hair, nails and makeup. Mobile-first, with a service menu, gallery and WhatsApp booking." },
+      { slug: "adire-couture", title: "Fashion house & tailoring", biz: "Adire Couture", tier: "premium", cat: "beauty", img: 31826913,
+        desc: "Bespoke Ankara and Adire fashion house with collections, a how-it-works process and WhatsApp ordering." },
+      { slug: "lagos-realty", title: "Real estate agency, full site", biz: "Prestige Property Group", tier: "vip", cat: "property", img: 323780,
+        desc: "Property listings, team, blog, FAQ, testimonials and WhatsApp contact for each agent." },
+      { slug: "restaurant", title: "Restaurant & food business", biz: "Mama Titi's Kitchen", tier: "starter", cat: "food", img: 1640777,
+        desc: "Menu, WhatsApp ordering, dine-in, takeaway and catering info, location and opening hours." },
+      { slug: "fashion", title: "Fashion & boutique", biz: "Adire Couture", tier: "premium", cat: "beauty", img: 32258516,
+        desc: "Collections gallery, bespoke ordering process, measurements guide, about page and WhatsApp ordering." },
+      { slug: "real-estate", title: "Real estate & property agency", biz: "Prestige Property Group", tier: "premium", cat: "property", img: 1396122,
+        desc: "Listings for sale and rent, services, team, about page and WhatsApp enquiries." },
+      { slug: "healthcare", title: "Clinic & healthcare", biz: "Greenlife Medical Centre", tier: "premium", cat: "services", img: 236380,
+        desc: "Services, doctor profiles, WhatsApp appointment booking, clinic hours and location." },
+      { slug: "school", title: "School", biz: "Dayspring Academy", tier: "premium", cat: "services", img: 256395,
+        desc: "Programmes, admissions, leadership team, fees table, term dates and a WhatsApp enrolment button." },
+      { slug: "restaurant-starter", title: "Restaurant, menu first", biz: "Mama Titi's Kitchen", tier: "starter", cat: "food", img: 2338407,
+        desc: "Homepage with featured dishes, a full text menu with prices, location and WhatsApp ordering." },
+      { slug: "restaurant-vip", title: "Fine dining restaurant", biz: "Aso Dining", tier: "vip", cat: "food", img: 941861,
+        desc: "Editorial magazine layout with a video hero, tasting menu, chef profile, gallery, events and reservations." },
+      { slug: "salon-starter", title: "Salon & beauty studio", biz: "Zuri Beauty Studio", tier: "starter", cat: "beauty", img: 3757942,
+        desc: "Deep plum and gold, with a price list by category (hair, nails, skin, lashes) and WhatsApp booking." },
+      { slug: "ecommerce-vip", title: "Online store with checkout", biz: "Chic & Co. Lagos", tier: "vip", cat: "retail", img: 1536619,
+        desc: "Working cart, category filters, product pages and a Paystack checkout with order confirmation." },
+      { slug: "hotel", title: "Hotel & shortlet", biz: "Palms Continental Hotel", tier: "premium", cat: "food", img: 271624,
+        desc: "Room listings with rates, amenities gallery, event hall enquiries, guest reviews and WhatsApp booking." },
+      { slug: "ngo", title: "NGO & non-profit", biz: "Arise Nigeria Foundation", tier: "premium", cat: "services", img: 6646918,
+        desc: "Programmes, impact stories, a donate section with bank details, volunteer sign-up and partners." }
+    ];
+
+    function photo(id, w, h) {
+      return "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&w=" + w + "&h=" + h + "&fit=crop";
+    }
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+
+    var rowsEl = document.getElementById("rows");
+    var state = { cat: "all", tier: "all" };
+    var desktop = window.matchMedia("(min-width: 1000px)");
+
+    DEMOS.forEach(function (d, i) {
+      d.n = pad(i + 1);
+      d.url = "https://demos.jonabby.com.ng/" + d.slug + "/";
+      var li = el("li", "row");
+      li.dataset.cat = d.cat;
+      li.dataset.tier = d.tier;
+      var a = el("a", "hit");
+      a.href = d.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.appendChild(el("span", "num", d.n));
+      var t = el("div");
+      t.appendChild(el("div", "title", d.title));
+      t.appendChild(el("div", "biz", d.biz));
+      a.appendChild(t);
+      var m = el("div", "meta");
+      m.appendChild(el("span", "tier " + d.tier, TIERS[d.tier]));
+      m.appendChild(el("span", "cat", CATS[d.cat]));
+      a.appendChild(m);
+      var th = el("div", "thumb");
+      var img = el("img");
+      img.src = photo(d.img, 800, 450);
+      img.alt = d.title + " demo";
+      img.loading = "lazy";
+      img.width = 800; img.height = 450;
+      th.appendChild(img);
+      a.appendChild(th);
+      a.appendChild(el("p", "desc", d.desc));
+      a.appendChild(el("span", "open", "Open demo"));
+      a.setAttribute("aria-label", d.n + ". " + d.title + ", " + d.biz + ", " + TIERS[d.tier] + " package. Opens in a new tab.");
+      a.addEventListener("mouseenter", function () { show(d, li); });
+      a.addEventListener("focus", function () { show(d, li); });
+      li.appendChild(a);
+      rowsEl.appendChild(li);
+      d.li = li;
+    });
+
+    // Preview panel
+    var pv = {
+      img: document.getElementById("pv-img"),
+      num: document.getElementById("pv-num"),
+      title: document.getElementById("pv-title"),
+      biz: document.getElementById("pv-biz"),
+      desc: document.getElementById("pv-desc"),
+      link: document.getElementById("pv-link")
+    };
+    var current = null;
+    function show(d, li) {
+      if (!desktop.matches || current === d) return;
+      if (current) current.li.classList.remove("active");
+      current = d;
+      li.classList.add("active");
+      pv.img.style.opacity = 0;
+      var next = new Image();
+      next.onload = next.onerror = function () {
+        if (current !== d) return;
+        pv.img.src = next.src;
+        pv.img.style.opacity = 1;
+      };
+      next.src = photo(d.img, 900, 675);
+      pv.num.textContent = d.n;
+      pv.title.textContent = d.title;
+      pv.biz.textContent = d.biz + "  |  " + TIERS[d.tier] + " package";
+      pv.desc.textContent = d.desc;
+      pv.link.href = d.url;
+    }
+
+    // Filters
+    function chipRow(id, key, map) {
+      var box = document.getElementById(id);
+      var opts = [["all", "All"]];
+      Object.keys(map).forEach(function (k) {
+        if (DEMOS.some(function (d) { return d[key] === k; })) opts.push([k, map[k]]);
+      });
+      opts.forEach(function (o) {
+        var b = el("button", "chip", o[1]);
+        b.type = "button";
+        b.dataset.v = o[0];
+        b.setAttribute("aria-pressed", o[0] === "all" ? "true" : "false");
+        b.addEventListener("click", function () {
+          state[key] = o[0];
+          box.querySelectorAll(".chip").forEach(function (c) {
+            c.setAttribute("aria-pressed", c === b ? "true" : "false");
+          });
+          apply();
+        });
+        box.appendChild(b);
+      });
+    }
+    function apply() {
+      var first = null, count = 0;
+      DEMOS.forEach(function (d) {
+        var ok = (state.cat === "all" || d.cat === state.cat) && (state.tier === "all" || d.tier === state.tier);
+        d.li.hidden = !ok;
+        if (ok) { count++; if (!first) first = d; }
+      });
+      document.getElementById("empty").hidden = count > 0;
+      document.getElementById("preview").style.visibility = count ? "visible" : "hidden";
+      if (first && (!current || current.li.hidden)) { current = null; show(first, first.li); }
+    }
+    chipRow("f-cat", "cat", CATS);
+    chipRow("f-tier", "tier", TIERS);
+
+    document.getElementById("c-total").textContent = DEMOS.length;
+    document.getElementById("c-ind").textContent = Object.keys(CATS).length;
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    show(DEMOS[0], DEMOS[0].li);
+    desktop.addEventListener("change", function () {
+      if (desktop.matches && !current) { var f = DEMOS.filter(function (d) { return !d.li.hidden; })[0]; if (f) show(f, f.li); }
+    });
+  </script>
 </body>
 </html>
