@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Details | Gearhouse Autos, Lagos</title>
+  <meta name="description" content="Full specs, inspection details and financing estimate for this car at Gearhouse Autos, Lekki." />
+  <meta property="og:title" content="Car Details | Gearhouse Autos, Lagos" />
+  <meta property="og:description" content="Full specs, inspection details and financing estimate for this car at Gearhouse Autos, Lekki." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.pexels.com/photos/3874337/pexels-photo-3874337.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+  <meta name="theme-color" content="#121417" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121417'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ff5a1f' stroke-width='6'/%3E%3Cpath d='M32 32l10-8' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><span><span class="dot"></span>Showroom open today, 9am &ndash; 6pm</span><span><span class="hide-sm">Admiralty Way, Lekki Phase 1 &nbsp;&middot;&nbsp; </span><a href="tel:+2348156789012">0815 678 9012</a></span></div></div>
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Gearhouse Autos home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="8" stroke="#ff5a1f" stroke-width="2.5"/><path d="M12 12l4.5-3.5" stroke="#fff" stroke-width="2.5"/></svg></span>
+      <span class="brand-text">Gearhouse<small>Autos &middot; Lagos</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="">Home</a></li>
+      <li><a href="inventory.html" class="">Inventory</a></li>
+      <li><a href="financing.html" class="">Financing</a></li>
+      <li><a href="sell.html" class="">Sell / Trade-in</a></li>
+      <li><a href="contact.html" class="">Contact</a></li>
+      <li><a href="inventory.html" class="nav-cta">Browse cars</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="wrap" style="padding-top:28px"><p class="crumbs" style="color:var(--muted);margin:0"><a href="index.html" style="color:var(--ink)">Home</a> / <a href="inventory.html" style="color:var(--ink)">Inventory</a> / <span id="d-crumb"></span></p></div>
+
+<section>
+  <div class="wrap detail" id="detail">
+    <div>
+      <div class="gallery-main"><img id="d-img" src="" alt=""></div>
+      <p class="gallery-note">More photos and a full video walkaround are available on WhatsApp.</p>
+      <div class="spec-grid" id="d-specs"></div>
+      <div class="d-section"><h2>About this car</h2><p id="d-desc"></p></div>
+      <div class="d-section"><h2>Key features</h2><ul class="feat-list" id="d-feats"></ul></div>
+      <div class="d-section">
+        <h2>Book a test drive</h2>
+        <p>Come to our Lekki showroom, or we bring the car to you anywhere in Lagos.</p>
+        <form class="td-form" id="td-form">
+          <div class="fld"><label for="td-name">Name</label><input id="td-name" required autocomplete="name"></div>
+          <div class="fld"><label for="td-phone">Phone</label><input id="td-phone" type="tel" required autocomplete="tel"></div>
+          <div class="fld"><label for="td-date">Date</label><input id="td-date" type="date"></div>
+          <div class="fld"><label for="td-time">Time</label><select id="td-time"><option>Morning (9am &ndash; 12pm)</option><option>Afternoon (12pm &ndash; 3pm)</option><option>Evening (3pm &ndash; 6pm)</option></select></div>
+          <button type="submit" class="btn btn-ink full">Book test drive on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+    <aside class="d-panel">
+      <div class="d-title"><h1 id="d-name"></h1></div>
+      <p class="d-sub" id="d-sub"></p>
+      <span class="plate" id="d-plate" style="margin-bottom:20px"></span>
+      <div class="d-price" id="d-price"></div>
+      <p class="d-mo" id="d-mo"></p>
+      <div class="d-actions">
+        <button type="button" class="btn btn-wa" id="d-ask"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM20.5 3.5A11.9 11.9 0 002.1 17.9L.4 24l6.3-1.7A11.9 11.9 0 0024 12c0-3.2-1.2-6.2-3.5-8.5z"/></svg>Ask about this car</button>
+        <a class="btn btn-line" id="d-fin" href="financing.html">Calculate financing</a>
+        <a class="btn btn-line" href="sell.html">Trade in my car</a>
+      </div>
+      <ul class="d-check">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>150-point inspection report available</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Verified customs and ownership papers</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>6-month engine and gearbox warranty</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Registration and plate number handled</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="tag-line">You may also like</span><h2 class="h-lg">Similar <span class="o">cars.</span></h2></div></div>
+    <div class="cars" id="similar"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="2.5"/><path d="M12 12l4.5-3.5" stroke="#fff" stroke-width="2.5"/></svg></span><span class="brand-text">Gearhouse<small>Autos &middot; Lagos</small></span></a>
+        <p>Inspected Tokunbo, Nigerian-used and brand-new cars in Lekki. Verified papers, honest prices and financing that fits.</p>
+      </div>
+      <div><h5>Shop</h5><ul><li><a href="inventory.html">All inventory</a></li><li><a href="inventory.html?body=SUV">SUVs</a></li><li><a href="inventory.html?body=Sedan">Sedans</a></li><li><a href="inventory.html?cond=Brand%20new">Brand new</a></li></ul></div>
+      <div><h5>Services</h5><ul><li><a href="financing.html">Car financing</a></li><li><a href="sell.html">Sell your car</a></li><li><a href="sell.html">Trade-in</a></li><li><a href="contact.html">Book inspection</a></li></ul></div>
+      <div><h5>Showroom</h5><ul><li>21 Admiralty Way, Lekki Phase 1, Lagos</li><li><a href="tel:+2348156789012">0815 678 9012</a></li><li><a href="https://wa.me/2348156789012" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:sales@gearhouseautos.ng">sales@gearhouseautos.ng</a></li></ul></div>
+    </div>
+    <div class="footer-base"><span>&copy; <span id="year">2026</span> Gearhouse Autos. All rights reserved.</span><span>Demo website by <a href="https://jonabby.com.ng" target="_blank" rel="noopener">Jonabby &amp; Co. Enterprises</a></span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2348156789012?text=Hello%20Gearhouse%20Autos%2C%20I%20am%20looking%20for%20a%20car." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM20.5 3.5A11.9 11.9 0 002.1 17.9L.4 24l6.3-1.7A11.9 11.9 0 0024 12c0-3.2-1.2-6.2-3.5-8.5z"/></svg></a>
+
+<script src="app.js"></script>
+</body>
+</html>
