@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find My Study Abroad Route | Northstar Pathways</title>
+  <meta name="description" content="Answer six quick questions and see which study abroad destinations fit your goal, budget and priorities." />
+  <meta property="og:title" content="Find My Study Abroad Route | Northstar Pathways" />
+  <meta property="og:description" content="Answer six quick questions and see which study abroad destinations fit your goal, budget and priorities." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.pexels.com/photos/7972737/pexels-photo-7972737.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+  <meta name="theme-color" content="#0e2340" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230e2340'/%3E%3Cpath d='M32 10l5 17 17 5-17 5-5 17-5-17-17-5 17-5z' fill='%23f2a93b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,50;1,9..144,400..600,50&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Northstar Pathways home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#f2a93b"/></svg></span><span class="brand-text">Northstar<small>Study &amp; Visa Pathways</small></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="">Home</a></li>
+      <li><a href="destinations.html" class="">Destinations</a></li>
+      <li><a href="services.html" class="">Services</a></li>
+      <li><a href="contact.html" class="">Contact</a></li>
+      <li><a href="find-my-route.html" class="nav-cta active">Find my route</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="page-head" style="padding-bottom:120px">
+  <div class="wrap on-dark">
+    <p class="crumbs"><a href="index.html">Home</a> / Find my route</p>
+    <h1 class="h-xl">Find your <em>route.</em></h1>
+    <p class="lead">Six quick questions, no sign-up. See which destinations fit your goal and budget, then send your results to a counsellor on WhatsApp.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="quiz-wrap">
+      <div class="quiz" id="quiz">
+        <div class="quiz-top"><small id="q-label">Question 1 of 6</small><div class="progress"><span id="q-progress"></span></div></div>
+
+        <div class="q-step" data-q="goal" data-all="yes" data-title="Goal">
+          <h2>What are you hoping to do abroad?</h2><p>Pick the one that fits best.</p>
+          <div class="opts">
+            <input type="radio" name="goal" id="g1" value="study"><label for="g1"><i></i><span><b>Study</b><small>Degree, master's, PhD or diploma</small></span></label>
+            <input type="radio" name="goal" id="g2" value="visit"><label for="g2"><i></i><span><b>Visit</b><small>Holiday, business or family visit</small></span></label>
+            <input type="radio" name="goal" id="g3" value="work"><label for="g3"><i></i><span><b>Work</b><small>Skilled or sponsored jobs</small></span></label>
+            <input type="radio" name="goal" id="g4" value="family"><label for="g4"><i></i><span><b>Join family</b><small>Spouse or dependant</small></span></label>
+          </div>
+        </div>
+
+        <div class="q-step" data-q="level" data-title="Study level">
+          <h2>What level do you want to study?</h2><p>This changes which countries suit you best.</p>
+          <div class="opts">
+            <input type="radio" name="level" id="l1" value="undergrad"><label for="l1"><i></i><span><b>Undergraduate</b><small>Bachelor's degree</small></span></label>
+            <input type="radio" name="level" id="l2" value="masters"><label for="l2"><i></i><span><b>Master's</b><small>MSc, MA, MBA</small></span></label>
+            <input type="radio" name="level" id="l3" value="phd"><label for="l3"><i></i><span><b>PhD</b><small>Research degree</small></span></label>
+            <input type="radio" name="level" id="l4" value="diploma"><label for="l4"><i></i><span><b>Diploma or college</b><small>Shorter, practical courses</small></span></label>
+          </div>
+        </div>
+
+        <div class="q-step" data-q="budget" data-title="Budget">
+          <h2>What's your total budget for the first year?</h2><p>Include tuition and living costs. A rough idea is fine.</p>
+          <div class="opts">
+            <input type="radio" name="budget" id="b1" value="1"><label for="b1"><i></i><span><b>Under &#8358;20 million</b><small>Need a low-cost option</small></span></label>
+            <input type="radio" name="budget" id="b2" value="2"><label for="b2"><i></i><span><b>&#8358;20m &ndash; &#8358;45m</b><small>Moderate budget</small></span></label>
+            <input type="radio" name="budget" id="b3" value="3"><label for="b3"><i></i><span><b>&#8358;45m &ndash; &#8358;80m</b><small>Comfortable budget</small></span></label>
+            <input type="radio" name="budget" id="b4" value="4"><label for="b4"><i></i><span><b>Above &#8358;80m</b><small>Most options open</small></span></label>
+          </div>
+        </div>
+
+        <div class="q-step" data-q="priority" data-title="Priority">
+          <h2>What matters most to you?</h2><p>We'll weigh destinations around this.</p>
+          <div class="opts">
+            <input type="radio" name="priority" id="p1" value="cost"><label for="p1"><i></i><span><b>Lowest total cost</b><small>Keep fees and living costs down</small></span></label>
+            <input type="radio" name="priority" id="p2" value="work"><label for="p2"><i></i><span><b>Working after my studies</b><small>Post-study work options</small></span></label>
+            <input type="radio" name="priority" id="p3" value="speed"><label for="p3"><i></i><span><b>Moving as fast as possible</b><small>Shortest route to starting</small></span></label>
+            <input type="radio" name="priority" id="p4" value="family"><label for="p4"><i></i><span><b>Bringing my family</b><small>Spouse or children with me</small></span></label>
+          </div>
+        </div>
+
+        <div class="q-step" data-q="english" data-title="English test">
+          <h2>Do you have an English test result?</h2><p>IELTS, TOEFL, PTE or similar.</p>
+          <div class="opts">
+            <input type="radio" name="english" id="e1" value="yes"><label for="e1"><i></i><span><b>Yes, I have a score</b><small>Taken in the last 2 years</small></span></label>
+            <input type="radio" name="english" id="e2" value="booked"><label for="e2"><i></i><span><b>I've booked a test</b><small>Taking it soon</small></span></label>
+            <input type="radio" name="english" id="e3" value="no"><label for="e3"><i></i><span><b>Not yet</b><small>I'll need help with this</small></span></label>
+            <input type="radio" name="english" id="e4" value="waiver"><label for="e4"><i></i><span><b>Asking about a waiver</b><small>Some schools accept alternatives</small></span></label>
+          </div>
+        </div>
+
+        <div class="q-step" data-q="timeline" data-all="yes" data-title="Timeline">
+          <h2>When do you want to leave?</h2><p>Be realistic, because good applications take time.</p>
+          <div class="opts">
+            <input type="radio" name="timeline" id="t1" value="soon"><label for="t1"><i></i><span><b>Within 6 months</b><small>As soon as possible</small></span></label>
+            <input type="radio" name="timeline" id="t2" value="year"><label for="t2"><i></i><span><b>6 to 12 months</b><small>Next September intake</small></span></label>
+            <input type="radio" name="timeline" id="t3" value="flex"><label for="t3"><i></i><span><b>More than a year</b><small>Planning ahead</small></span></label>
+            <input type="radio" name="timeline" id="t4" value="unsure"><label for="t4"><i></i><span><b>Not sure yet</b><small>Help me decide</small></span></label>
+          </div>
+        </div>
+
+        <div class="result" id="result" aria-live="polite">
+          <h2 id="result-title">Your best routes</h2>
+          <p id="result-sub"></p>
+          <div id="matches"></div>
+          <p class="result-note">This is a guide, not a guarantee. Visa rules and fees change often, so a counsellor will confirm current requirements for your situation during your free consultation.</p>
+          <div class="result-actions">
+            <button type="button" class="btn btn-wa" id="q-send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM20.5 3.5A11.9 11.9 0 002.1 17.9L.4 24l6.3-1.7A11.9 11.9 0 0024 12c0-3.2-1.2-6.2-3.5-8.5z"/></svg>Send my results on WhatsApp</button>
+            <button type="button" class="btn btn-line" id="q-restart">Start again</button>
+          </div>
+        </div>
+
+        <div class="q-step-nav-wrap" style="padding:0 36px 36px"><div class="q-nav"><button type="button" class="btn btn-line" id="q-back">Back</button><button type="button" class="btn btn-navy" id="q-next">Next</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a href="index.html" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#0e2340"/></svg></span><span class="brand-text">Northstar<small>Study &amp; Visa Pathways</small></span></a><p>Honest study abroad and visa guidance for Nigerian students and families. Real admissions, real documents, no shortcuts.</p></div>
+      <div><h5>Destinations</h5><ul><li><a href="destinations.html#uk">United Kingdom</a></li><li><a href="destinations.html#canada">Canada</a></li><li><a href="destinations.html#usa">United States</a></li><li><a href="destinations.html#germany">Germany</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="find-my-route.html">Find my route quiz</a></li><li><a href="services.html">Services &amp; fees</a></li><li><a href="services.html#docs">Document checklist</a></li><li><a href="contact.html">Book a consultation</a></li></ul></div>
+      <div><h5>Office</h5><ul><li>12 Isaac John Street, Ikeja GRA, Lagos</li><li><a href="tel:+2348167890123">0816 789 0123</a></li><li><a href="https://wa.me/2348167890123" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:hello@northstarpathways.ng">hello@northstarpathways.ng</a></li></ul></div>
+    </div>
+    <div class="footer-base"><span>&copy; <span id="year">2026</span> Northstar Pathways. We never guarantee visas, and anyone who does is lying.</span><span>Demo website by <a href="https://jonabby.com.ng" target="_blank" rel="noopener">Jonabby &amp; Co. Enterprises</a></span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2348167890123?text=Hello%20Northstar%20Pathways%2C%20I%20would%20like%20to%20study%20abroad." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM20.5 3.5A11.9 11.9 0 002.1 17.9L.4 24l6.3-1.7A11.9 11.9 0 0024 12c0-3.2-1.2-6.2-3.5-8.5z"/></svg></a>
+
+<script src="app.js"></script>
+</body>
+</html>
