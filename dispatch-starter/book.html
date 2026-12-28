@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Pickup | Sendwell Dispatch Lagos</title>
+  <meta name="description" content="Book a dispatch rider in Lagos. See your delivery price instantly, then send the booking to us on WhatsApp." />
+  <meta property="og:title" content="Book a Pickup | Sendwell Dispatch Lagos" />
+  <meta property="og:description" content="Book a dispatch rider in Lagos. See your delivery price instantly, then send the booking to us on WhatsApp." />
+  <meta property="og:image" content="https://images.pexels.com/photos/7362948/pexels-photo-7362948.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc629'/%3E%3Cpath d='M12 20h22M8 32h22M14 44h18M40 18l12 14-12 14' fill='none' stroke='%230d2340' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>Same-day delivery across Lagos, Monday to Saturday, 7am to 8pm</span><span class="hide-sm">Call or WhatsApp: <a href="tel:+2348189012345">0818 901 2345</a></span></div></div>
+  <header class="site">
+    <div class="wrap">
+      <a href="index.html" class="logo" aria-label="Sendwell Dispatch home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0d2340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M2 12h9M5 17h7"/><path d="M15 6l5 6-5 6"/></svg></span><span>Sendwell<small>DISPATCH</small></span></a>
+      <nav class="main" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services & Prices</a>
+        <a href="track.html">Track Parcel</a>
+        <a href="contact.html">Business & Contact</a>
+        <a href="book.html" class="btn btn-yellow">Book a Pickup</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+
+  <section class="page-hero"><div class="wrap"><span class="pill">Takes about 2 minutes</span><h1>Book a pickup</h1><p>Fill in the details, see your price on the right, then send the booking to us on WhatsApp. We confirm in minutes.</p></div></section>
+  <div class="road" aria-hidden="true"></div>
+  <section class="sec" style="padding-top:44px">
+    <form class="wrap book-grid" id="bookForm" novalidate>
+      <div>
+        <div class="panel">
+          <h2><span class="n">1</span> Pickup</h2>
+          <div class="row2">
+            <div class="field"><label class="f" for="bFrom">Pickup area</label><select id="bFrom"></select></div>
+            <div class="field"><label class="f" for="sName">Sender name</label><input type="text" id="sName" autocomplete="name" /></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label class="f" for="sAddr">Pickup address <span class="hint">(street, landmark)</span></label><input type="text" id="sAddr" /></div>
+            <div class="field"><label class="f" for="sPhone">Sender phone</label><input type="tel" id="sPhone" autocomplete="tel" /></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2><span class="n">2</span> Drop-off</h2>
+          <div class="row2">
+            <div class="field"><label class="f" for="bTo">Drop-off area</label><select id="bTo"></select></div>
+            <div class="field"><label class="f" for="rName">Receiver name</label><input type="text" id="rName" /></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label class="f" for="rAddr">Drop-off address <span class="hint">(street, landmark)</span></label><input type="text" id="rAddr" /></div>
+            <div class="field"><label class="f" for="rPhone">Receiver phone</label><input type="tel" id="rPhone" /></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2><span class="n">3</span> Parcel and speed</h2>
+          <div class="field"><span class="f">Parcel size</span>
+            <div class="opts cols3">
+              <label class="opt"><input type="radio" name="size" value="small" checked /><span>Small<small>Documents, phones, clothes. Up to 3kg</small></span></label>
+              <label class="opt"><input type="radio" name="size" value="medium" /><span>Medium<small>Shoe box, small electronics. Up to 8kg</small></span></label>
+              <label class="opt"><input type="radio" name="size" value="large" /><span>Large<small>Cartons, trays, appliances. Up to 15kg</small></span></label>
+            </div>
+          </div>
+          <div class="field"><label class="f" for="bItem">What are you sending? <span class="hint">(optional)</span></label><input type="text" id="bItem" placeholder="e.g. 2 pairs of shoes" /></div>
+          <div class="field"><span class="f">Delivery speed</span>
+            <div class="opts cols3">
+              <label class="opt"><input type="radio" name="speed" value="standard" checked /><span>Same-day<small>Booked before 3pm, delivered by 8pm</small></span></label>
+              <label class="opt"><input type="radio" name="speed" value="express" /><span>Express<small>Straight there, within 2 hours</small></span></label>
+              <label class="opt"><input type="radio" name="speed" value="nextday" /><span>Next day<small>Scheduled, 10% cheaper</small></span></label>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field"><label class="f" for="bDate">Pickup date</label><input type="date" id="bDate" /></div>
+            <div class="field"><label class="f" for="bTime">Pickup time</label><select id="bTime"><option>As soon as possible</option><option>Morning (8am to 12pm)</option><option>Afternoon (12pm to 4pm)</option><option>Evening (4pm to 7pm)</option></select></div>
+          </div>
+          <label class="check"><input type="checkbox" id="cod" /> <span>Collect payment from the receiver (cash on delivery)<br /><span class="hint">Fee: &#8358;500 plus 1% of the amount. Paid to you within 24 hours.</span></span></label>
+          <div class="field" id="codBox" style="display:none;margin-top:14px"><label class="f" for="codValue">Amount to collect (&#8358;)</label><input type="number" id="codValue" min="0" step="500" placeholder="e.g. 25000" /></div>
+        </div>
+      </div>
+      <aside class="summary" aria-live="polite">
+        <h3>Your delivery</h3>
+        <div class="route">
+          <span class="dot"></span><div><span id="sFrom">Pickup area</span><small id="sFromZ">Not chosen yet</small></div>
+          <span class="bar"></span><span></span>
+          <span class="dot end"></span><div><span id="sTo">Drop-off area</span><small id="sToZ">Not chosen yet</small></div>
+        </div>
+        <ul class="sum-lines" id="sumLines"></ul>
+        <div class="sum-total"><span>Total</span><b id="sumTotal">&#8358; --</b></div>
+        <p class="note">Includes cover up to &#8358;50,000. Pay by transfer when we confirm, or cash at pickup.</p>
+        <button class="btn btn-yellow btn-block" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg> Send booking on WhatsApp</button>
+        <p class="err" id="bErr" role="alert"></p>
+      </aside>
+    </form>
+  </section>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0d2340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M2 12h9M5 17h7"/><path d="M15 6l5 6-5 6"/></svg></span><span>Sendwell<small>DISPATCH</small></span></a>
+          <p>Bike and van dispatch across Lagos for online shops, offices and anyone who needs something moved today.</p>
+        </div>
+        <div><h4>Send</h4><ul><li><a href="book.html">Book a pickup</a></li><li><a href="services.html">Prices</a></li><li><a href="track.html">Track a parcel</a></li></ul></div>
+        <div><h4>Business</h4><ul><li><a href="contact.html">Business accounts</a></li><li><a href="services.html#cod">Cash on delivery</a></li><li><a href="services.html#faq">FAQ</a></li></ul></div>
+        <div><h4>Reach us</h4><ul><li>14 Herbert Macaulay Way, Yaba, Lagos</li><li><a href="tel:+2348189012345">0818 901 2345</a></li><li>Mon to Sat, 7am to 8pm</li></ul></div>
+      </div>
+      <div class="foot-bottom"><span>&copy; <span id="yr">2026</span> Sendwell Dispatch, Lagos. This is a demo website.</span><span>Demo website by <a href="https://jonabby.com.ng" target="_blank" rel="noopener">Jonabby &amp; Co. Enterprises</a></span></div>
+    </div>
+  </footer>
+  <a class="wa-float wa-link" href="#" data-msg="Hello Sendwell Dispatch, I'd like to send a parcel." aria-label="Chat with Sendwell Dispatch on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg><span>WhatsApp us</span></a>
+  <script src="app.js"></script>
+</body>
+</html>
