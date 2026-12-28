@@ -79,6 +79,7 @@
     .biz { font-size: .88rem; color: var(--muted); margin-top: 2px; }
     .meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
     .tier { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; }
+    .tier.budget { background: #ffe7d6; color: #a14a0b; }
     .tier.starter { background: #e6eefc; color: #1d4ea8; }
     .tier.premium { background: #e3f1e8; color: #1c6b3c; }
     .tier.vip { background: var(--navy); color: var(--gold-soft); }
@@ -179,9 +180,9 @@
         <div class="mast-grid">
           <p class="lede">Every site below is a working demo you can click through on your phone, the same way your customers would. Find one close to your business, and we will build it with your name, your photos and your prices.</p>
           <div class="count" aria-label="Summary">
-            <div><b id="c-total">22</b><small>Demos</small></div>
+            <div><b id="c-total">23</b><small>Demos</small></div>
             <div><b id="c-ind">6</b><small>Industries</small></div>
-            <div><b>3</b><small>Packages</small></div>
+            <div><b>4</b><small>Packages</small></div>
           </div>
         </div>
       </div>
@@ -250,10 +251,12 @@
       retail: "Retail & Auto",
       services: "Services & Education"
     };
-    var TIERS = { starter: "Starter", premium: "Premium", vip: "VIP", special: "Special pricing" };
+    var TIERS = { budget: "Budget", starter: "Starter", premium: "Premium", vip: "VIP", special: "Special pricing" };
 
     // Roughly newest first. img = Pexels photo id, or src = full image URL (no size params).
     var DEMOS = [
+      { slug: "cakes-chops-budget", title: "Cakes & small chops", biz: "Popsy Cakes & Chops, Surulere", tier: "budget", cat: "food", img: 33759172,
+        desc: "One bold, colourful page with a priced cake menu, small chops packs and a \"Price my party\" calculator. Customers pick their guest count and see an estimate, then send it to WhatsApp." },
       { slug: "study-abroad-premium", title: "Study abroad & visa agency", biz: "Northstar Pathways, Ikeja GRA", tier: "premium", cat: "services", img: 7972737,
         desc: "A \"Find my route\" quiz suggests destinations from the student's goal, budget and priorities, then sends the result to WhatsApp. Destination comparisons, clear fees and a document checklist." },
       { slug: "car-dealer-premium", title: "Car dealership", biz: "Gearhouse Autos, Lekki", tier: "premium", cat: "retail", img: 3874337,

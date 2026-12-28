@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Popsy Cakes &amp; Chops | Birthday Cakes and Small Chops in Surulere, Lagos</title>
+  <meta name="description" content="Custom birthday cakes, cupcakes and party small chops in Surulere, Lagos. Puff puff, samosa, spring rolls and peppered chicken packs. Order on WhatsApp, delivery across Lagos." />
+  <meta property="og:title" content="Popsy Cakes &amp; Chops, Surulere" />
+  <meta property="og:description" content="Cakes that steal the show and small chops that finish first. Order on WhatsApp." />
+  <meta property="og:image" content="https://images.pexels.com/photos/33759172/pexels-photo-33759172.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff3d7f'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23ffd23f'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #ff3d7f;
+      --pink-d: #e0215f;
+      --sun: #ffd23f;
+      --orange: #ff7a1a;
+      --mint: #3ddc97;
+      --plum: #2b0f3a;
+      --cream: #fff6e9;
+      --ink: #2b0f3a;
+      --muted: #6b5873;
+      --display: "Bricolage Grotesque", "Arial Black", sans-serif;
+      --body: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { font-family: var(--body); color: var(--ink); background: var(--cream); line-height: 1.55; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { width: min(1140px, 92vw); margin: 0 auto; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.02; letter-spacing: -0.02em; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; padding: 15px 26px; border-radius: 999px; border: 3px solid var(--plum); box-shadow: 4px 4px 0 var(--plum); transition: transform .15s, box-shadow .15s; cursor: pointer; font-size: 1rem; font-family: var(--body); }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--plum); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--plum); }
+    .btn-pink { background: var(--pink); color: #fff; }
+    .btn-sun { background: var(--sun); color: var(--plum); }
+    .btn-white { background: #fff; color: var(--plum); }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 50; background: var(--plum); color: #fff; }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 16px; }
+    .logo { font-family: var(--display); font-weight: 800; font-size: 1.45rem; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .logo-dot { width: 34px; height: 34px; border-radius: 10px; background: var(--pink); color: var(--sun); display: grid; place-items: center; font-size: 1.2rem; transform: rotate(-8deg); }
+    .logo span.amp { color: var(--sun); }
+    .nav-links { display: flex; gap: 26px; font-weight: 500; font-size: .95rem; }
+    .nav-links a { text-decoration: none; opacity: .85; }
+    .nav-links a:hover { opacity: 1; color: var(--sun); }
+    .nav-cta { background: var(--sun); color: var(--plum); font-weight: 700; padding: 9px 18px; border-radius: 999px; text-decoration: none; font-size: .92rem; white-space: nowrap; }
+    .menu-btn { display: none; background: none; border: 0; color: #fff; cursor: pointer; }
+    .menu-btn svg { width: 28px; height: 28px; }
+
+    /* HERO */
+    .hero { position: relative; background: var(--pink); color: #fff; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 64px 0 90px; }
+    .tag { display: inline-block; background: var(--sun); color: var(--plum); font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; border: 2px solid var(--plum); transform: rotate(-2deg); }
+    .hero h1 { font-size: clamp(3rem, 7.4vw, 6.2rem); font-weight: 800; margin: 22px 0 20px; }
+    .hero h1 .hl { color: var(--sun); display: inline-block; transform: rotate(-3deg); text-shadow: 4px 4px 0 var(--plum); }
+    .hero p.lead { font-size: 1.18rem; max-width: 30em; opacity: .95; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; font-weight: 500; font-size: .95rem; }
+    .hero-facts span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--sun); margin-right: 8px; border: 2px solid var(--plum); vertical-align: 1px; }
+    .hero-art { position: relative; }
+    .hero-photo { border-radius: 36px; border: 4px solid var(--plum); box-shadow: 12px 12px 0 var(--plum); overflow: hidden; transform: rotate(2.5deg); aspect-ratio: 4 / 5; background: var(--sun); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .sticker { position: absolute; font-family: var(--display); font-weight: 800; border: 3px solid var(--plum); box-shadow: 4px 4px 0 var(--plum); text-align: center; line-height: 1.05; }
+    .sticker.cost { top: -18px; left: -26px; width: 128px; height: 128px; border-radius: 50%; background: var(--sun); color: var(--plum); display: grid; place-items: center; transform: rotate(-12deg); font-size: 1rem; padding: 10px; }
+    .sticker.cost b { display: block; font-size: 1.6rem; }
+    .sticker.chops { bottom: 28px; right: -22px; background: #fff; color: var(--plum); border-radius: 18px; padding: 12px 16px; transform: rotate(4deg); font-size: 1.05rem; }
+    .sticker.chops small { display: block; font-family: var(--body); font-weight: 500; font-size: .78rem; color: var(--muted); }
+    .wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 46px; background:
+      radial-gradient(circle at 23px -6px, transparent 28px, var(--cream) 29px) 0 0 / 46px 46px repeat-x; }
+
+    /* MARQUEE */
+    .ticker { background: var(--sun); border-block: 3px solid var(--plum); overflow: hidden; white-space: nowrap; transform: rotate(-1.2deg); margin: -4px -10px 0; position: relative; z-index: 2; }
+    .ticker-track { display: inline-flex; gap: 40px; padding: 14px 0; animation: tick 28s linear infinite; font-family: var(--display); font-weight: 800; font-size: 1.35rem; }
+    .ticker-track span { display: inline-flex; align-items: center; gap: 40px; }
+    .ticker-track span::after { content: ""; width: 14px; height: 14px; background: var(--pink); border-radius: 50%; border: 2px solid var(--plum); }
+    @keyframes tick { to { transform: translateX(-50%); } }
+
+    section.block { padding: 96px 0; }
+    .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 44px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 800; }
+    .sec-head p { max-width: 30em; color: var(--muted); font-size: 1.05rem; }
+    .eyebrow { font-weight: 700; color: var(--pink); text-transform: uppercase; letter-spacing: .12em; font-size: .82rem; display: block; margin-bottom: 10px; }
+
+    /* CAKES */
+    .cakes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .cake { background: #fff; border: 3px solid var(--plum); border-radius: 26px; overflow: hidden; box-shadow: 6px 6px 0 var(--plum); display: flex; flex-direction: column; transition: transform .2s; }
+    .cake:nth-child(3n+1) { transform: rotate(-1deg); }
+    .cake:nth-child(3n+3) { transform: rotate(1deg); }
+    .cake:hover { transform: rotate(0) translateY(-4px); }
+    .cake-img { aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 3px solid var(--plum); position: relative; }
+    .cake-img img { width: 100%; height: 100%; object-fit: cover; }
+    .cake-img .badge { position: absolute; top: 12px; left: 12px; background: var(--mint); color: var(--plum); font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; padding: 5px 11px; border-radius: 999px; border: 2px solid var(--plum); }
+    .cake-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .cake-body h3 { font-size: 1.5rem; font-weight: 800; }
+    .cake-body p { color: var(--muted); font-size: .95rem; margin: 8px 0 16px; flex: 1; }
+    .cake-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--pink-d); }
+    .price small { font-family: var(--body); font-weight: 500; font-size: .78rem; color: var(--muted); display: block; }
+    .mini-btn { background: var(--plum); color: #fff; text-decoration: none; font-weight: 700; font-size: .88rem; padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
+    .mini-btn:hover { background: var(--pink); }
+    .note { margin-top: 30px; background: #fff; border: 3px dashed var(--plum); border-radius: 20px; padding: 18px 22px; font-weight: 500; }
+    .note b { color: var(--pink-d); }
+
+    /* CHOPS */
+    .chops-sec { background: var(--orange); color: var(--plum); position: relative; }
+    .chops-sec .sec-head p { color: var(--plum); opacity: .85; }
+    .chops-sec .eyebrow { color: #fff; }
+    .chops-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 56px; }
+    .chop { text-align: center; }
+    .chop-img { aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 4px solid var(--plum); box-shadow: 6px 6px 0 var(--plum); background: var(--sun); }
+    .chop-img img { width: 100%; height: 100%; object-fit: cover; }
+    .chop h3 { font-size: 1.3rem; margin-top: 16px; }
+    .chop p { font-size: .9rem; opacity: .85; }
+    .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .pack { background: var(--cream); border: 3px solid var(--plum); border-radius: 24px; padding: 26px; box-shadow: 6px 6px 0 var(--plum); position: relative; }
+    .pack.star { background: var(--sun); }
+    .pack .flag { position: absolute; top: -16px; right: 18px; background: var(--pink); color: #fff; font-weight: 700; font-size: .78rem; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--plum); text-transform: uppercase; letter-spacing: .06em; }
+    .pack h3 { font-size: 1.6rem; }
+    .pack .price { font-size: 2rem; color: var(--plum); margin: 8px 0 14px; }
+    .pack ul { list-style: none; display: grid; gap: 7px; margin-bottom: 20px; }
+    .pack li { padding-left: 26px; position: relative; font-size: .95rem; }
+    .pack li::before { content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 4px; background: var(--pink); border: 2px solid var(--plum); transform: rotate(10deg); }
+    .pack .btn { width: 100%; justify-content: center; }
+
+    /* CALCULATOR */
+    .calc { display: grid; grid-template-columns: 1.1fr .9fr; gap: 0; background: #fff; border: 4px solid var(--plum); border-radius: 32px; overflow: hidden; box-shadow: 10px 10px 0 var(--plum); }
+    .calc-form { padding: 38px; }
+    .calc-form h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 8px; }
+    .calc-form > p { color: var(--muted); margin-bottom: 26px; }
+    .field { margin-bottom: 22px; }
+    .field label, .field .lbl { display: block; font-weight: 700; margin-bottom: 8px; }
+    .guests-row { display: flex; align-items: center; gap: 16px; }
+    input[type=range] { flex: 1; accent-color: var(--pink); height: 30px; }
+    .guests-out { font-family: var(--display); font-weight: 800; font-size: 1.8rem; min-width: 3.2ch; text-align: right; color: var(--pink-d); }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--plum); font-weight: 500; cursor: pointer; background: #fff; font-size: .93rem; transition: background .15s; }
+    .chip input:checked + span { background: var(--plum); color: #fff; }
+    .chip input:focus-visible + span { outline: 3px solid var(--pink); outline-offset: 2px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    input[type=text], input[type=date], input[type=tel], select, textarea { width: 100%; padding: 13px 15px; border: 2px solid var(--plum); border-radius: 14px; font: inherit; background: var(--cream); color: var(--ink); }
+    input:focus, select:focus, textarea:focus { outline: 3px solid var(--sun); outline-offset: 1px; }
+    .calc-total { background: var(--plum); color: #fff; padding: 38px; display: flex; flex-direction: column; }
+    .calc-total h3 { font-size: 1.3rem; color: var(--sun); margin-bottom: 18px; }
+    .lines { list-style: none; display: grid; gap: 12px; flex: 1; align-content: start; }
+    .lines li { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px dashed rgba(255,255,255,.25); padding-bottom: 10px; font-size: .97rem; }
+    .lines li b { white-space: nowrap; }
+    .grand { margin: 22px 0 6px; display: flex; justify-content: space-between; align-items: baseline; }
+    .grand span { font-weight: 500; opacity: .8; }
+    .grand b { font-family: var(--display); font-size: 2.6rem; color: var(--sun); }
+    .calc-total small { opacity: .7; display: block; margin-bottom: 22px; }
+    .calc-total .btn { justify-content: center; border-color: var(--sun); box-shadow: 4px 4px 0 var(--sun); }
+
+    /* HOW */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: s; }
+    .step { background: #fff; border: 3px solid var(--plum); border-radius: 24px; padding: 28px; position: relative; }
+    .step::before { counter-increment: s; content: counter(s); position: absolute; top: -22px; left: 22px; width: 46px; height: 46px; border-radius: 50%; background: var(--pink); color: #fff; font-family: var(--display); font-weight: 800; font-size: 1.4rem; display: grid; place-items: center; border: 3px solid var(--plum); }
+    .step h3 { font-size: 1.35rem; margin: 12px 0 8px; }
+    .step p { color: var(--muted); font-size: .96rem; }
+
+    /* ABOUT */
+    .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+    .about-img { border-radius: 30px; overflow: hidden; border: 4px solid var(--plum); box-shadow: -10px 10px 0 var(--sun); transform: rotate(-2deg); aspect-ratio: 1; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about h2 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); margin-bottom: 18px; }
+    .about p { color: var(--muted); font-size: 1.05rem; margin-bottom: 14px; }
+    .stats { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
+    .stat { background: var(--sun); border: 3px solid var(--plum); border-radius: 18px; padding: 14px 18px; }
+    .stat b { font-family: var(--display); font-size: 1.8rem; display: block; line-height: 1; }
+    .stat span { font-size: .85rem; font-weight: 500; }
+
+    /* REVIEWS */
+    .reviews-sec { background: var(--plum); color: #fff; }
+    .reviews-sec .sec-head p { color: rgba(255,255,255,.75); }
+    .reviews-sec .eyebrow { color: var(--sun); }
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .review { border-radius: 24px; padding: 28px; color: var(--plum); border: 3px solid #fff; }
+    .review:nth-child(1) { background: var(--sun); transform: rotate(-1.5deg); }
+    .review:nth-child(2) { background: var(--pink); color: #fff; }
+    .review:nth-child(3) { background: var(--mint); transform: rotate(1.5deg); }
+    .review blockquote { font-size: 1.08rem; font-weight: 500; margin-bottom: 18px; }
+    .review cite { font-style: normal; font-weight: 700; }
+    .review cite small { display: block; font-weight: 400; opacity: .8; }
+
+    /* FAQ */
+    .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 14px; }
+    .faq details { background: #fff; border: 3px solid var(--plum); border-radius: 18px; }
+    .faq summary { cursor: pointer; padding: 18px 22px; font-weight: 700; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-family: var(--display); font-size: 1.6rem; line-height: 1; color: var(--pink); transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { padding: 0 22px 20px; color: var(--muted); }
+
+    /* CONTACT */
+    .contact { background: var(--sun); border-top: 3px solid var(--plum); }
+    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .contact h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+    .contact p.lead { font-size: 1.15rem; margin: 16px 0 26px; max-width: 28em; }
+    .contact-card { background: #fff; border: 3px solid var(--plum); border-radius: 26px; padding: 28px; box-shadow: 8px 8px 0 var(--plum); display: grid; gap: 16px; }
+    .contact-card div { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-card svg { width: 24px; height: 24px; flex: none; color: var(--pink); margin-top: 2px; }
+    .contact-card b { display: block; }
+    .contact-card a { text-decoration: none; }
+    .contact-card a:hover { color: var(--pink-d); }
+
+    footer { background: var(--plum); color: rgba(255,255,255,.75); padding: 30px 0 90px; font-size: .9rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--sun); }
+
+    .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 60; background: #25d366; color: #fff; border: 3px solid var(--plum); box-shadow: 4px 4px 0 var(--plum); border-radius: 999px; padding: 13px 20px; display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+    .wa-float svg { width: 24px; height: 24px; }
+
+    @media (max-width: 960px) {
+      .hero .wrap, .about, .contact-grid, .calc { grid-template-columns: 1fr; }
+      .hero-art { max-width: 440px; margin: 10px auto 0; width: 88%; }
+      .cakes, .packs, .reviews, .steps { grid-template-columns: 1fr 1fr; }
+      .chops-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; background: var(--plum); flex-direction: column; gap: 0; padding: 6px 0 14px; border-bottom: 3px solid var(--pink); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 6vw; font-size: 1.05rem; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      .cakes, .packs, .reviews, .steps { grid-template-columns: 1fr; }
+      .steps { gap: 36px; }
+      .cake:nth-child(n) { transform: none; }
+      section.block { padding: 70px 0; }
+      .hero .wrap { padding: 44px 0 80px; }
+      .calc-form, .calc-total { padding: 26px 22px; }
+      .two { grid-template-columns: 1fr; }
+      .sticker.cost { left: -14px; width: 108px; height: 108px; font-size: .88rem; }
+      .sticker.cost b { font-size: 1.35rem; }
+      .sticker.chops { right: -10px; }
+      .wa-float span { display: none; }
+      .wa-float { padding: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#top" class="logo"><span class="logo-dot">P</span>Popsy<span class="amp">&amp;</span>Chops</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#cakes">Cakes</a>
+        <a href="#chops">Small Chops</a>
+        <a href="#order">Price My Party</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#order" class="nav-cta">Order now</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="tag">Surulere, Lagos &middot; Delivery across Lagos</span>
+        <h1>Cakes that <span class="hl">steal</span> the show.</h1>
+        <p class="lead">Birthday cakes, cupcakes and party small chops baked fresh in Surulere. Tell us the date, the guest count and the vibe, and we handle the sweet part.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-sun wa-link" href="#" data-msg="Hello Popsy Cakes & Chops, I'd like to order for an upcoming event.">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+            Order on WhatsApp
+          </a>
+          <a class="btn btn-white" href="#order">Price my party</a>
+        </div>
+        <div class="hero-facts">
+          <span>Order 3 days ahead</span>
+          <span>Same-day small chops</span>
+          <span>Pay by transfer</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-photo">
+          <img src="https://images.pexels.com/photos/33759172/pexels-photo-33759172.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Colourful birthday cake with lit candles and yellow balloons" />
+        </div>
+        <div class="sticker cost">Cakes from<b>&#8358;25k</b></div>
+        <div class="sticker chops">Small chops packs<small>from &#8358;3,500 per guest</small></div>
+      </div>
+    </div>
+    <div class="wave"></div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Birthday cakes</span><span>Puff puff</span><span>Samosa</span><span>Spring rolls</span><span>Cupcakes</span><span>Peppered chicken</span><span>Drip cakes</span><span>Bento cakes</span><span>Peppered gizzard</span><span>Party packs</span>
+      <span>Birthday cakes</span><span>Puff puff</span><span>Samosa</span><span>Spring rolls</span><span>Cupcakes</span><span>Peppered chicken</span><span>Drip cakes</span><span>Bento cakes</span><span>Peppered gizzard</span><span>Party packs</span>
+    </div>
+  </div>
+
+  <!-- CAKES -->
+  <section class="block" id="cakes">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">The cake menu</span>
+          <h2>Pick a cake.<br />We'll make it yours.</h2>
+        </div>
+        <p>Every cake is baked to order. Choose your flavour (vanilla, chocolate, red velvet or fruit), your colours and the name on top. Prices are starting prices; bigger designs are quoted on WhatsApp.</p>
+      </div>
+
+      <div class="cakes">
+        <article class="cake">
+          <div class="cake-img"><span class="badge">Best seller</span><img loading="lazy" src="https://images.pexels.com/photos/36069851/pexels-photo-36069851.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop" alt="Tall birthday cake with colourful painted buttercream" /></div>
+          <div class="cake-body">
+            <h3>Party Paint Cake</h3>
+            <p>8-inch, 2 layers, splashy buttercream in your colours. Serves about 20.</p>
+            <div class="cake-foot"><div class="price">&#8358;45,000<small>starting price</small></div><a class="mini-btn wa-link" href="#" data-msg="Hello, I'd like to order the Party Paint Cake (from N45,000). My date is:">Order this</a></div>
+          </div>
+        </article>
+        <article class="cake">
+          <div class="cake-img"><img loading="lazy" src="https://images.pexels.com/photos/17939220/pexels-photo-17939220.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop" alt="Chocolate drip cake topped with strawberries and cookies" /></div>
+          <div class="cake-body">
+            <h3>Choco Drip Cake</h3>
+            <p>Chocolate ganache drip with strawberries, cookies and chocolate pieces on top. Serves about 20.</p>
+            <div class="cake-foot"><div class="price">&#8358;55,000<small>starting price</small></div><a class="mini-btn wa-link" href="#" data-msg="Hello, I'd like to order the Choco Drip Cake (from N55,000). My date is:">Order this</a></div>
+          </div>
+        </article>
+        <article class="cake">
+          <div class="cake-img"><span class="badge">Kids love it</span><img loading="lazy" src="https://images.pexels.com/photos/9405269/pexels-photo-9405269.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop" alt="Pink and white sprinkle cake on a cake stand" /></div>
+          <div class="cake-body">
+            <h3>Sprinkle Party Cake</h3>
+            <p>Funfetti sponge, pink buttercream swirls and rainbow sprinkles. Serves about 15.</p>
+            <div class="cake-foot"><div class="price">&#8358;38,000<small>starting price</small></div><a class="mini-btn wa-link" href="#" data-msg="Hello, I'd like to order the Sprinkle Party Cake (from N38,000). My date is:">Order this</a></div>
+          </div>
+        </article>
+        <article class="cake">
+          <div class="cake-img"><img loading="lazy" src="https://images.pexels.com/photos/7525182/pexels-photo-7525182.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop" alt="White cake with chocolate drip and fresh berries on a turntable" /></div>
+          <div class="cake-body">
+            <h3>Fruit Crown Cake</h3>
+            <p>Light vanilla sponge, fresh cream and a crown of berries. A favourite for anniversaries. Serves about 20.</p>
+            <div class="cake-foot"><div class="price">&#8358;60,000<small>starting price</small></div><a class="mini-btn wa-link" href="#" data-msg="Hello, I'd like to order the Fruit Crown Cake (from N60,000). My date is:">Order this</a></div>
+          </div>
+        </article>
+        <article class="cake">
+          <div class="cake-img"><img loading="lazy" src="https://images.pexels.com/photos/15896656/pexels-photo-15896656.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop" alt="Cupcakes with colourful buttercream roses on a wooden tray" /></div>
+          <div class="cake-body">
+            <h3>Cupcake Box of 12</h3>
+            <p>Buttercream rose cupcakes in mixed colours, boxed and ready for gifting or the office.</p>
+            <div class="cake-foot"><div class="price">&#8358;18,000<small>per box</small></div><a class="mini-btn wa-link" href="#" data-msg="Hello, I'd like to order a Cupcake Box of 12 (N18,000). My date is:">Order this</a></div>
+          </div>
+        </article>
+        <article class="cake">
+          <div class="cake-img"><span class="badge">Small budget</span><img loading="lazy" src="https://images.pexels.com/photos/27969798/pexels-photo-27969798.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop" alt="Pink cake with chocolate drip and cherries on top" /></div>
+          <div class="cake-body">
+            <h3>Bento &amp; Mini Cakes</h3>
+            <p>4 to 6-inch cakes with a short message on top. Perfect for surprises and "just because".</p>
+            <div class="cake-foot"><div class="price">&#8358;25,000<small>starting price</small></div><a class="mini-btn wa-link" href="#" data-msg="Hello, I'd like to order a Bento / Mini Cake (from N25,000). My date is:">Order this</a></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="note"><b>Have a design in mind?</b> Send us a picture on WhatsApp and we'll give you a price within the hour (8am to 7pm). Wedding and tiered cakes are quoted per design.</p>
+    </div>
+  </section>
+
+  <!-- SMALL CHOPS -->
+  <section class="block chops-sec" id="chops">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Small chops</span>
+          <h2>The tray that<br />finishes first.</h2>
+        </div>
+        <p>Fried fresh on the morning of your event and packed hot. Order per guest in packs, or by the tray for the table.</p>
+      </div>
+
+      <div class="chops-grid">
+        <div class="chop"><div class="chop-img"><img loading="lazy" src="https://images.pexels.com/photos/13915068/pexels-photo-13915068.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Bowl of golden puff puff" /></div><h3>Puff Puff</h3><p>Soft, sweet and golden</p></div>
+        <div class="chop"><div class="chop-img"><img loading="lazy" src="https://images.pexels.com/photos/36170557/pexels-photo-36170557.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Crispy samosas on a wooden plate" /></div><h3>Samosa</h3><p>Spiced minced beef filling</p></div>
+        <div class="chop"><div class="chop-img"><img loading="lazy" src="https://images.pexels.com/photos/33433988/pexels-photo-33433988.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Crispy spring rolls in a basket" /></div><h3>Spring Rolls</h3><p>Crunchy veggie rolls</p></div>
+        <div class="chop"><div class="chop-img"><img loading="lazy" src="https://images.pexels.com/photos/27558300/pexels-photo-27558300.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Glazed peppered chicken wings on a wooden tray" /></div><h3>Peppered Chicken</h3><p>Or peppered gizzard</p></div>
+      </div>
+
+      <div class="packs">
+        <div class="pack">
+          <h3>Mini Pack</h3>
+          <div class="price">&#8358;3,500<small>per guest, min. 20 packs</small></div>
+          <ul>
+            <li>2 puff puff</li>
+            <li>2 samosa</li>
+            <li>2 spring rolls</li>
+            <li>Packed in branded take-away boxes</li>
+          </ul>
+          <a class="btn btn-white wa-link" href="#" data-msg="Hello, I'd like Mini Packs of small chops (N3,500 each). Number of guests:">Order Mini Packs</a>
+        </div>
+        <div class="pack star">
+          <span class="flag">Most ordered</span>
+          <h3>Party Pack</h3>
+          <div class="price">&#8358;5,000<small>per guest, min. 20 packs</small></div>
+          <ul>
+            <li>2 puff puff, 2 samosa, 2 spring rolls</li>
+            <li>1 peppered chicken wing</li>
+            <li>1 stick of peppered gizzard</li>
+            <li>Branded boxes, napkins and toothpicks</li>
+          </ul>
+          <a class="btn btn-pink wa-link" href="#" data-msg="Hello, I'd like Party Packs of small chops (N5,000 each). Number of guests:">Order Party Packs</a>
+        </div>
+        <div class="pack">
+          <h3>Big Tray</h3>
+          <div class="price">&#8358;45,000<small>per tray, about 100 pieces</small></div>
+          <ul>
+            <li>Mixed puff puff, samosa and spring rolls</li>
+            <li>Served on a reusable tray</li>
+            <li>Great for offices and house parties</li>
+            <li>Add peppered chicken: +&#8358;15,000</li>
+          </ul>
+          <a class="btn btn-white wa-link" href="#" data-msg="Hello, I'd like a Big Tray of small chops (N45,000). My date is:">Order a Big Tray</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="block" id="order">
+    <div class="wrap">
+      <div class="calc">
+        <form class="calc-form" id="calcForm" novalidate>
+          <span class="eyebrow">Price my party</span>
+          <h2>What will it cost?</h2>
+          <p>Move the slider, tick what you need and see your estimate. Then send it to us on WhatsApp in one tap.</p>
+
+          <div class="field">
+            <span class="lbl" id="gLbl">How many guests?</span>
+            <div class="guests-row">
+              <input type="range" id="guests" min="20" max="300" step="10" value="50" aria-labelledby="gLbl" />
+              <output class="guests-out" id="guestsOut" for="guests">50</output>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lbl">Small chops</span>
+            <div class="chips" role="radiogroup" aria-label="Small chops pack">
+              <label class="chip"><input type="radio" name="pack" value="none" /><span>None</span></label>
+              <label class="chip"><input type="radio" name="pack" value="mini" /><span>Mini Pack</span></label>
+              <label class="chip"><input type="radio" name="pack" value="party" checked /><span>Party Pack</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lbl">Cake</span>
+            <div class="chips" role="radiogroup" aria-label="Cake">
+              <label class="chip"><input type="radio" name="cake" value="none" /><span>No cake</span></label>
+              <label class="chip"><input type="radio" name="cake" value="auto" checked /><span>Size it for my guests</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lbl">Extras</span>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="extra" value="cupcakes" /><span>Cupcake box (12)</span></label>
+              <label class="chip"><input type="checkbox" name="extra" value="tray" /><span>Extra Big Tray</span></label>
+            </div>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="date">Event date</label>
+              <input type="date" id="date" />
+            </div>
+            <div class="field">
+              <label for="area">Delivery area</label>
+              <select id="area">
+                <option value="pickup">Pick up in Surulere (free)</option>
+                <option value="near" selected>Surulere, Yaba, Ikeja, Mushin</option>
+                <option value="island">Lekki, VI, Ikoyi</option>
+                <option value="far">Ajah, Ikorodu, Ojo and further</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <aside class="calc-total" aria-live="polite">
+          <h3>Your estimate</h3>
+          <ul class="lines" id="lines"></ul>
+          <div class="grand"><span>Total</span><b id="total">&#8358;0</b></div>
+          <small>Estimate only. We'll confirm your final price on WhatsApp.</small>
+          <a class="btn btn-pink" href="#" id="sendQuote">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+            Send this to WhatsApp
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="block" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">How to order</span>
+          <h2>Three steps. Zero stress.</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Message us</h3><p>Send your date, guest count and design on WhatsApp, or use the price calculator above.</p></div>
+        <div class="step"><h3>Pay 50% to book</h3><p>We confirm your price and you pay half by bank transfer. The balance is paid on delivery.</p></div>
+        <div class="step"><h3>We deliver it fresh</h3><p>Cakes are delivered boxed and upright. Small chops are fried that morning and arrive hot.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="block" style="padding-top:20px">
+    <div class="wrap about">
+      <div class="about-img"><img loading="lazy" src="https://images.pexels.com/photos/6996363/pexels-photo-6996363.jpeg?auto=compress&cs=tinysrgb&w=700&h=700&fit=crop" alt="Baker piping cream onto a cake" /></div>
+      <div>
+        <span class="eyebrow">Hi, we're Popsy</span>
+        <h2>A home kitchen that grew up.</h2>
+        <p>Popsy started with one oven and a lot of birthday requests from friends. Today we bake for birthdays, office parties, naming ceremonies and owambe weekends across Lagos.</p>
+        <p>We keep it simple: fresh ingredients, honest prices, and we pick up the phone.</p>
+        <div class="stats">
+          <div class="stat"><b>1,200+</b><span>cakes delivered</span></div>
+          <div class="stat"><b>3 days</b><span>notice for cakes</span></div>
+          <div class="stat"><b>4.9</b><span>average rating</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="block reviews-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Happy customers</span>
+          <h2>They came back for more.</h2>
+        </div>
+        <p>Sample reviews for this demo website.</p>
+      </div>
+      <div class="reviews">
+        <figure class="review"><blockquote>"My daughter's cake was exactly the picture I sent, and the puff puff finished before we even cut the cake."</blockquote><cite>Kemi A.<small>7th birthday, Surulere</small></cite></figure>
+        <figure class="review"><blockquote>"We ordered 80 Party Packs for our office end-of-year. Everything came hot and on time. Very neat packaging too."</blockquote><cite>Tunde O.<small>Office party, Ikeja</small></cite></figure>
+        <figure class="review"><blockquote>"The calculator on the website gave me my budget in one minute. I sent it on WhatsApp and they confirmed the same day."</blockquote><cite>Ngozi E.<small>Naming ceremony, Yaba</small></cite></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head" style="justify-content:center;text-align:center">
+        <div>
+          <span class="eyebrow">Questions</span>
+          <h2>Good to know</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details open><summary>How early should I order?</summary><p>For cakes, at least 3 days before your event. Small chops packs can be ordered the same day if you message us before 10am, depending on our schedule.</p></details>
+        <details><summary>Do you deliver?</summary><p>Yes, across Lagos. Pickup from Surulere is free. Delivery is about N3,000 around Surulere, Yaba, Ikeja and Mushin, N6,000 to the Island, and N8,000 to Ajah, Ikorodu and further areas.</p></details>
+        <details><summary>How do I pay?</summary><p>Bank transfer. We take 50% to book your date, and the balance on delivery or pickup.</p></details>
+        <details><summary>Can you copy a cake design I saw online?</summary><p>Yes. Send the picture on WhatsApp and we'll tell you the price and anything we'd suggest changing to fit your budget.</p></details>
+        <details><summary>Do you make eggless cakes?</summary><p>Yes, eggless vanilla and chocolate cakes are available for the same price. Tell us when you order.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Hungry yet?</h2>
+        <p class="lead">Message us with your date and we'll reply within the hour, 8am to 7pm, Monday to Saturday.</p>
+        <a class="btn btn-pink wa-link" href="#" data-msg="Hello Popsy Cakes & Chops, I'd like to place an order.">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="contact-card">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Kitchen &amp; pickup</b>8 Adelabu Street, Surulere, Lagos</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span><b>Call or WhatsApp</b><a href="tel:+2348178901234">0817 890 1234</a></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Opening hours</b>Mon to Sat, 8am to 7pm. Sunday orders by arrangement.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><b>Instagram</b>@popsycakesandchops</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Popsy Cakes &amp; Chops, Surulere, Lagos. This is a demo website.</span>
+      <span>Demo website by <a href="https://jonabby.com.ng" target="_blank" rel="noopener">Jonabby &amp; Co. Enterprises</a></span>
+    </div>
+  </footer>
+
+  <a class="wa-float wa-link" href="#" data-msg="Hello Popsy Cakes & Chops, I have a question." aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+    <span>Chat with us</span>
+  </a>
+
+  <script>
+    (function () {
+      var WA = "2348178901234";
+      function waUrl(msg) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
+      function naira(n) { return "\u20A6" + n.toLocaleString("en-NG"); }
+
+      document.querySelectorAll(".wa-link").forEach(function (a) {
+        a.href = waUrl(a.getAttribute("data-msg"));
+        a.target = "_blank";
+        a.rel = "noopener";
+      });
+
+      var btn = document.getElementById("menuBtn"), links = document.getElementById("navLinks");
+      btn.addEventListener("click", function () {
+        var open = links.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open);
+      });
+      links.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { links.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+      });
+
+      // Price calculator
+      var PACKS = { mini: { name: "Mini Pack", price: 3500 }, party: { name: "Party Pack", price: 5000 } };
+      var DELIVERY = { pickup: ["Pickup in Surulere", 0], near: ["Delivery (Surulere, Yaba, Ikeja, Mushin)", 3000], island: ["Delivery (Lekki, VI, Ikoyi)", 6000], far: ["Delivery (Ajah, Ikorodu and further)", 8000] };
+      function cakeFor(g) {
+        if (g <= 20) return ["8-inch cake, serves about 20", 45000];
+        if (g <= 40) return ["10-inch cake, serves about 40", 75000];
+        if (g <= 80) return ["2-tier cake, serves about 80", 140000];
+        if (g <= 150) return ["3-tier cake, serves about 150", 230000];
+        return ["3-tier cake plus a cutting cake, serves " + g, 230000 + Math.ceil((g - 150) / 20) * 22000];
+      }
+      var form = document.getElementById("calcForm"), out = document.getElementById("guestsOut"),
+          range = document.getElementById("guests"), linesEl = document.getElementById("lines"),
+          totalEl = document.getElementById("total"), send = document.getElementById("sendQuote");
+      var dateEl = document.getElementById("date");
+      var d = new Date(); d.setDate(d.getDate() + 3); dateEl.min = d.toISOString().slice(0, 10);
+
+      function calc() {
+        var g = +range.value, items = [], total = 0;
+        out.textContent = g;
+        var pack = form.querySelector("input[name=pack]:checked").value;
+        if (PACKS[pack]) { var p = PACKS[pack]; items.push([g + " x " + p.name, p.price * g]); }
+        if (form.querySelector("input[name=cake]:checked").value === "auto") { var c = cakeFor(g); items.push([c[0], c[1]]); }
+        form.querySelectorAll("input[name=extra]:checked").forEach(function (x) {
+          if (x.value === "cupcakes") items.push(["Cupcake box of 12", 18000]);
+          if (x.value === "tray") items.push(["Extra Big Tray (about 100 pieces)", 45000]);
+        });
+        var del = DELIVERY[document.getElementById("area").value];
+        items.push([del[0], del[1]]);
+        linesEl.innerHTML = "";
+        items.forEach(function (it) {
+          total += it[1];
+          var li = document.createElement("li"), s = document.createElement("span"), b = document.createElement("b");
+          s.textContent = it[0]; b.textContent = it[1] ? naira(it[1]) : "Free";
+          li.appendChild(s); li.appendChild(b); linesEl.appendChild(li);
+        });
+        totalEl.textContent = naira(total);
+        var msg = "Hello Popsy Cakes & Chops, I used the price calculator on your website.\n\n" +
+          "Guests: " + g + "\n" +
+          items.map(function (it) { return "- " + it[0] + ": " + (it[1] ? naira(it[1]) : "Free"); }).join("\n") +
+          "\n\nEstimated total: " + naira(total) +
+          "\nEvent date: " + (dateEl.value ? new Date(dateEl.value + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : "not decided yet") +
+          "\n\nPlease confirm availability and the final price.";
+        send.href = waUrl(msg);
+        send.target = "_blank"; send.rel = "noopener";
+      }
+      form.addEventListener("input", calc);
+      form.addEventListener("change", calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>
