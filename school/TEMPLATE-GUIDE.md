@@ -138,4 +138,4 @@ To change: replace the text after `?text=` with your own URL-encoded message. Us
 
 ---
 
-*Template by Ebuka's Websites — ebukas-websites.netlify.app*
+*Template by Ebuka's Websites — jonabby.com.ng*

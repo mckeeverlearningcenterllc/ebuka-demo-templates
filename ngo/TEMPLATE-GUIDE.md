@@ -99,4 +99,4 @@ All photos use Pexels CDN. Replace with real photos of the NGO's work:
 
 ---
 
-*Template by Ebuka's Websites — ebukas-websites.netlify.app*
+*Template by Ebuka's Websites — jonabby.com.ng*
